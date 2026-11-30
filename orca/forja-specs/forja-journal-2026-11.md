@@ -1,0 +1,36 @@
+# Journal 2026-11
+- 2026-11-26 | item #20 | done | Hub: corrigir os 9 testes de banco e simulação que falham na main
+- 2026-11-27 | item #28 | done | Hub: janela da abordagem (seg–sex 9h–19h) separada da Helena
+- 2026-11-27 | item #21 | done | Hub: retomar corte das regras para 6 travas (chore/enxugar-regras-piloto)
+- 2026-11-27 | item #88 | done | Hub: gates vermelhos de fix/helena-apresentacao e fix/prancheta-claude-bin
+- 2026-11-27 | item #89 | done | Hub: por que o piloto não pede conferência de WhatsApp nova
+- 2026-11-27 | item #131 | canceled | Hub D1: telas lentas (pacotes, campanhas, piloto, hoje) abaixo de 1,5 s
+- 2026-11-27 | item #143 | done | Hub: desconectar o worker antigo nexyo-crm da Cloudflare (só preparar)
+- 2026-11-27 | item #155 | done | Hub: medir a causa da 'FILA DO FORJA (Helena)' 17:03 (só leitura)
+- 2026-11-27 | item #160 | canceled | Trocar a SUPABASE_SERVICE_ROLE_KEY (impressa por engano)
+- 2026-11-27 | item #166 | done | Hub: importação usa data da mensagem e placar conta pela tabela de mensagens
+- 2026-11-27 | item #206 | done | Hub P0: desligar o pacote automático feito por IA (hub_pacotes)
+- 2026-11-28 | item #224 | canceled | Forja levar ao ar? (trava de standby 848ae8a2 + 151 + 156 em produção)
+- 2026-11-28 | item #227 | done | URGENTE: trava de standby 848ae8a2 em linha reta sobre a main (para o Atlas integrar)
+- 2026-11-28 | item #228 | done | WhatsApp no fim de semana (repo; ordem do dono)
+- 2026-11-28 | item #232 | done | Hub URGENTE: descadastro falso na main (lista parar de atendente.ts:65)
+- 2026-11-28 | item #221 | done | Hub 216 (Forja): acervo.mjs --nicho devolve o print inteiro
+- 2026-11-28 | item #165 | done | Hub: trava de standby rodada 3 (2º número no campo, etiqueta em frase, item já retirado pela ponte)
+- 2026-11-28 | item #242 | done | Hub P0: ajuste curto antes de publicar (reserva com pacote desligado, janela sem_pacote presa)
+- 2026-11-28 | item #179 | done | Hub URGENTE: fila entrega item a lead com descadastro (hub_ponte_puxar e hub_ig_retirar)
+- 2026-11-28 | item #238 | done | Hub capturar.mjs L2-L4 (sandbox, HTTP>=400, teto) — lote do Ronaldo não liberado
+- 2026-11-28 | item #235 | done | Hub ponte-ressalvas: junção linear sobre a main (364cc5fc..2f6db1e6)
+- 2026-11-28 | item #246 | done | Hub URGENTE: build da VPS quebra na main dda6c1ce (testes importam ferramentas/)
+- 2026-11-28 | item #243 | done | Hub agenda 7cc64e5b em branch linear sobre a main atual
+- 2026-11-28 | item #134 | done | Hub S2: Helena por cima da 20270151 (teto 30/dia, passagem uma vez, frases de parada, automática não agenda, incerto res
+- 2026-11-28 | item #248 | done | Hub: investigar divergência de hub_piloto_agendar em produção (origem_fora, triagem_prospeccao)
+- 2026-11-28 | item #236 | done | Hub ponte: 4 itens de antes de instalar (Atlas 02:26)
+- 2026-11-28 | item #279 | done | Hub URGENTE: checagem de e-mail do piloto parada desde 27/11 21:56
+- 2026-11-28 | item #284 | done | Hub trava: página de desenho para a antiga (c), aviso sem depender do ritmo
+- 2026-11-28 | item #266 | done | Hub ponte: nunca descartar mensagem de lead quando a saída passa do limite
+- 2026-11-28 | item #330 | done | Hub URGENTE: e-mail incerto só para recusa de PTR com MX (conserto de semSondagemQuandoBarrada)
+- 2026-11-29 | item #373 | done | Hub e-mail: fechar runSequence e detectar resposta por e-mail (antes de subir o teto)
+- 2026-11-29 | item #374 | done | Hub campanha respeita o teto do piloto e a pausa teto_excedido
+- 2026-11-29 | item #583 | done | Hub 370 R1: tela diz 'campanha parada com o piloto ligado'
+- 2026-11-30 | item #659 | done | Hub 657: Helena tom sutil depois do cumprimento
+- 2026-11-30 | item #664 | done | Hub 657 r2: corrigir reprovação da Sextante (Helena tom sutil)

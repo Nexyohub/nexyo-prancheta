@@ -28,7 +28,7 @@ Hub (nexyo-financeiro)  ──fila──▶  daemon do Mac (agentes/daemon.mjs)
   (régua `agentes/designer.md` e o conhecimento em `agentes/producao-sites/conhecimento/`).
 - **Acervo**: código em `agentes/producao-sites/referencias/`, índices em `agentes/producao-sites/referencias/dados/`
   e em `acervo/` (índice consolidado, leituras de IA, síntese por nicho). As 8.162 pastas de sites (17 GB) ficam no
-  SSD em `/Volumes/PortableSSD/prancheta-acervo/sites/`; veja `acervo/LEIA-ME.md`.
+  release `acervo-completo` (partes zstd; remontar no MANIFESTO) e no SSD em `/Volumes/PortableSSD/prancheta-acervo/sites/`.
 - **Especialista do Claude Code**: `.claude/agents/nexyo-prancheta.md`.
 - **Bot do Orca**: `orca/bot-prancheta/` (SOUL, MEMORY, memória) e `orca/estado/` (registro e a automação, desligada).
 - **Integração no Hub**: `nexyo-financeiro/` traz só as partes que chamam ou servem a Prancheta (pacotes, rotas do

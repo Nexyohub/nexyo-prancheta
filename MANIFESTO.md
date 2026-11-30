@@ -11,26 +11,41 @@ Cada arquivo deste repositório aparece abaixo com a origem. Os caminhos do mono
 4. Fora do git: bot Prancheta do Orca, a automação e o registro dele no banco do Orca, o histórico de memória, o plist instalado, o mascote (sem commit na árvore hub-coordenacao) e os índices do acervo.
 5. Varredura feita em `~/.claude` (skills, agents, hooks, settings), `crontab -l` e `~/estado-vivo`: nada cita a Prancheta, nada a levar.
 
-## O que ficou de fora e por quê
-| Item | Onde mora | Motivo |
+## O que está onde (pedido do dono, 30/11: "pode colocar tudo")
+Tudo o que a Prancheta usa está neste repositório: no git ou nos assets do release `acervo-completo`.
+
+| Item | Onde ficou | Por quê |
 |---|---|---|
-| `sites/` do acervo (8.162 pastas, 17 GB: HTML, CSS, JS e prints de sites de terceiros) | `/Volumes/PortableSSD/prancheta-acervo/sites/` | Grande demais e é conteúdo de terceiros (direito autoral). O código que gera e lê está aqui: `agentes/producao-sites/referencias/{espelhar,capturar,ficha,lotes,juntar-acervo,consolidar,acervo,validar-leituras}.mjs`. `RAIZ_ACERVO` fica fixo em `acervo.mjs`/`juntar-acervo.mjs`. |
-| `fichas.jsonl` (60 MB) | `/Volumes/PortableSSD/prancheta-acervo/fichas.jsonl` | Arquivo acima de 50 MB. Regerado por `ficha.mjs` + `juntar-acervo.mjs` a partir de `sites/`. |
-| `para-o-ronaldo-manifestos.tgz` (31 MB), `espelhar.log.jsonl`, `espelhar.saida.txt`, `prints.saida.txt`, `leituras-invalidas.jsonl` (vazio) | `/Volumes/PortableSSD/prancheta-acervo/` | Logs e pacote de transporte de execução; nada que o agente leia. |
-| `~/.orca/bots/prancheta/.claude/settings.local.json` | bot do Orca | Permissões e plugins locais da máquina; não é parte do agente. |
-| `agentes/producao-sites/mascote/gerar.log` | monorepo (ignorado) | Log de uma geração que falhou por limite de uso; sem conteúdo. |
-| SOUL.md de outros bots (lumi, prisma, brasa, tinta, traco) e `~/.orca/bots/SKILLS.md` | `~/.orca/bots/` | São de outros agentes; só citam a Prancheta para delegar. |
-| `.env`, `~/.nexyo/hub-agentes.env`, chaves do Supabase, `PONTE_SEGREDO` | fora do git | Segredo nunca entra. Os nomes estão em `.env.example`. |
-| `ferramentas/prospeccao/data/`, `relatorios/`, leads do CRM | fora do git | Dado pessoal de lead de terceiro. |
-| `nexyo-financeiro/_quarentena/…/cores-da-direcao.test.ts` | monorepo | Teste em quarentena (fora da suíte). |
+| `sites/` do acervo (8.162 pastas, 17 GB: HTML, CSS, JS e prints dos sites de referência) | Release `acervo-completo`, partes `acervo-sites.tar.zst.part-*` (< 2 GB cada) | O git do GitHub não aceita 17 GB; o release aceita arquivo de até 2 GB sem custo. Cópia crua, sem saneamento: é o código público dos sites, material de estudo, não de cliente. |
+| `para-o-ronaldo-manifestos.tgz` (31 MB) | Release `acervo-completo` | Os manifestos crus (`sites/*/manifesto.json`) com o contato público dos sites; o git fica saneado. |
+| `fichas.jsonl` (60 MB) | git: `acervo/fichas.jsonl` (saneado) | Acima de 50 MB o GitHub só avisa; limite é 100 MB. O original cru está dentro das partes de `sites/` (as fichas por site). |
+| Logs do acervo (`espelhar.*`, `prints.saida.txt`, `leituras-invalidas.jsonl`) | git: `acervo/` | Entraram. |
+| `settings.local.json` do bot | git: `orca/bot-prancheta/.claude/` | Entrou (só plugins, skills e 4 bloqueios de MCP; sem segredo). |
+| SOUL de lumi, prisma, brasa, tinta, traco e `SKILLS.md` | git: `orca/outros-bots/` | Entraram como referência: delegam à Prancheta. |
+| `agentes/producao-sites/mascote/gerar.log` | git: `agentes/producao-sites/mascote/gerar.log.txt` | Entrou. |
+
+### Continua de fora (regra que não se negocia)
+| Item | Motivo |
+|---|---|
+| `.env`, `~/.nexyo/hub-agentes.env`, chaves do Supabase, `PONTE_SEGREDO`, tokens | Segredo nunca é versionado. Os nomes estão em `.env.example`. |
+| `ferramentas/prospeccao/data/`, `relatorios/`, leads do CRM | Dado pessoal de lead de terceiro nunca vai ao git. A Prancheta lê o lead pelo Hub em tempo de execução. |
+| `nexyo-financeiro/_quarentena/…/cores-da-direcao.test.ts` | Teste em quarentena, fora da suíte. |
+
+### Como remontar o acervo
+```bash
+gh release download acervo-completo -R Nexyohub/nexyo-prancheta -p 'acervo-sites.tar.zst.part-*'
+```
+```bash
+cat acervo-sites.tar.zst.part-* | zstd -d | tar -x -C /Volumes/PortableSSD/prancheta-acervo
+```
 
 ## Saneamento aplicado
-- `acervo/acervo.json`: e-mails e telefones de terceiros que estavam no texto dos sites trocados por `[e-mail removido]` / `[telefone removido]` (24 trechos).
+- `acervo/acervo.json`: e-mails e telefones de terceiros que estavam no texto dos sites trocados por `[e-mail removido]` / `[telefone removido]` (24 trechos); `acervo/fichas.jsonl`: idem (1.192 trechos; o regex de telefone também pega sequência numérica do texto).
 - `agentes/producao-sites/referencias/dados/{framer,indice}.jsonl`: 1 e-mail de terceiro na descrição pública de uma galeria, trocado por `[e-mail removido]`.
 - Varredura de segredo (grep de padrões: `sk-ant-`, `sk-`, JWT `eyJ…`, `sb_secret_`, `sbp_`, `ghp_`, `github_pat_`, `AKIA`, `AIza`, `xox?-`, chave privada PEM, `PONTE_SEGREDO=`, `SERVICE_ROLE_KEY=`, `SERVICE_KEY=`, `AGENTE_TOKEN=`): limpa. Os únicos acertos são chaves falsas de teste em `agentes/test/aprendizado-analisar.test.mjs` (`sk-ant-api03-SEGREDO-XYZ…`).
 - Telefones e e-mails restantes no código são de teste fictício (`.test`, `.invalid`, `example`, `(48) 99999-0000`…) ou o contato da própria Nexyo.
 
-## Inventário por pasta
+## Inventário por pasta (git)
 
 ### (raiz) (4 arquivos)
 
@@ -47,12 +62,16 @@ Cada arquivo deste repositório aparece abaixo com a origem. Os caminhos do mono
 |---|---|---|
 | `.claude/agents/nexyo-prancheta.md` | `main:.claude/agents/nexyo-prancheta.md` | git archive da main (nexyo-empresa @ b7374374) |
 
-### acervo/ (125 arquivos)
+### acervo/ (130 arquivos)
 
 | Arquivo no repositório | Origem | Como entrou |
 |---|---|---|
 | `acervo/LEIA-ME.md` | `/Volumes/PortableSSD/prancheta-acervo/LEIA-ME.md` | cópia |
-| `acervo/acervo.json` | `/Volumes/PortableSSD/prancheta-acervo/acervo.json` | cópia com e-mail e telefone de terceiros trocados por [removido] |
+| `acervo/acervo.json` | `/Volumes/PortableSSD/prancheta-acervo/acervo.json` | cópia com e-mail e telefone de terceiros trocados por [removido] (original íntegro no release) |
+| `acervo/espelhar.log.jsonl` | `/Volumes/PortableSSD/prancheta-acervo/espelhar.log.jsonl` | cópia |
+| `acervo/espelhar.saida.txt` | `/Volumes/PortableSSD/prancheta-acervo/espelhar.saida.txt` | cópia |
+| `acervo/fichas.jsonl` | `/Volumes/PortableSSD/prancheta-acervo/fichas.jsonl` | cópia com e-mail e telefone de terceiros trocados por [removido] (original íntegro no release) |
+| `acervo/leituras-invalidas.jsonl` | `/Volumes/PortableSSD/prancheta-acervo/leituras-invalidas.jsonl` | cópia |
 | `acervo/leituras.jsonl` | `/Volumes/PortableSSD/prancheta-acervo/leituras.jsonl` | cópia |
 | `acervo/lotes/001.txt` | `/Volumes/PortableSSD/prancheta-acervo/lotes/001.txt` | cópia |
 | `acervo/lotes/002.txt` | `/Volumes/PortableSSD/prancheta-acervo/lotes/002.txt` | cópia |
@@ -154,6 +173,7 @@ Cada arquivo deste repositório aparece abaixo com a origem. Os caminhos do mono
 | `acervo/lotes/098.txt` | `/Volumes/PortableSSD/prancheta-acervo/lotes/098.txt` | cópia |
 | `acervo/lotes/099.txt` | `/Volumes/PortableSSD/prancheta-acervo/lotes/099.txt` | cópia |
 | `acervo/prints.log.jsonl` | `/Volumes/PortableSSD/prancheta-acervo/prints.log.jsonl` | cópia |
+| `acervo/prints.saida.txt` | `/Volumes/PortableSSD/prancheta-acervo/prints.saida.txt` | cópia |
 | `acervo/sintese/advocacia.jsonl` | `/Volumes/PortableSSD/prancheta-acervo/sintese/advocacia.jsonl` | cópia |
 | `acervo/sintese/advocacia.md` | `/Volumes/PortableSSD/prancheta-acervo/sintese/advocacia.md` | cópia |
 | `acervo/sintese/alimentacao.jsonl` | `/Volumes/PortableSSD/prancheta-acervo/sintese/alimentacao.jsonl` | cópia |
@@ -220,7 +240,7 @@ Cada arquivo deste repositório aparece abaixo com a origem. Os caminhos do mono
 | `agentes/sem-site.mjs` | `main:agentes/sem-site.mjs` | git archive da main (nexyo-empresa @ b7374374) |
 | `agentes/transcrever.py` | `main:agentes/transcrever.py` | git archive da main (nexyo-empresa @ b7374374) |
 
-### agentes/producao-sites/ (42 arquivos)
+### agentes/producao-sites/ (43 arquivos)
 
 | Arquivo no repositório | Origem | Como entrou |
 |---|---|---|
@@ -240,6 +260,7 @@ Cada arquivo deste repositório aparece abaixo com a origem. Os caminhos do mono
 | `agentes/producao-sites/conhecimento/13-designeer.md` | `main:agentes/producao-sites/conhecimento/13-designeer.md` | git archive da main (nexyo-empresa @ b7374374) |
 | `agentes/producao-sites/conhecimento/14-acervo.md` | `main:agentes/producao-sites/conhecimento/14-acervo.md` | git archive da main (nexyo-empresa @ b7374374) |
 | `agentes/producao-sites/conhecimento/15-mobbin.md` | `main:agentes/producao-sites/conhecimento/15-mobbin.md` | git archive da main (nexyo-empresa @ b7374374) |
+| `agentes/producao-sites/mascote/gerar.log.txt` | `/Volumes/PortableSSD/nexyo-empresa/agentes/producao-sites/mascote/gerar.log` | cópia (ignorado no monorepo; renomeado .txt) |
 | `agentes/producao-sites/referencias/INDICE.md` | `main:agentes/producao-sites/referencias/INDICE.md` | git archive da main (nexyo-empresa @ b7374374) |
 | `agentes/producao-sites/referencias/LEITURA-PROMPT.md` | `main:agentes/producao-sites/referencias/LEITURA-PROMPT.md` | git archive da main (nexyo-empresa @ b7374374) |
 | `agentes/producao-sites/referencias/acervo.mjs` | `main:agentes/producao-sites/referencias/acervo.mjs` | git archive da main (nexyo-empresa @ b7374374) |
@@ -525,11 +546,12 @@ Cada arquivo deste repositório aparece abaixo com a origem. Os caminhos do mono
 | `nexyo-financeiro/supabase/migrations/20270125_hub_pacote_prancheta_sem_humano.sql` | `main:nexyo-financeiro/supabase/migrations/20270125_hub_pacote_prancheta_sem_humano.sql` | git archive da main (nexyo-empresa @ b7374374) |
 | `nexyo-financeiro/supabase/migrations/20270144_hub_pacote_site_apos_resposta.sql` | `main:nexyo-financeiro/supabase/migrations/20270144_hub_pacote_site_apos_resposta.sql` | git archive da main (nexyo-empresa @ b7374374) |
 
-### orca/ (19 arquivos)
+### orca/ (28 arquivos)
 
 | Arquivo no repositório | Origem | Como entrou |
 |---|---|---|
 | `orca/bot-prancheta/.claude/settings.json` | `~/.orca/bots/prancheta/.claude/settings.json` | cópia |
+| `orca/bot-prancheta/.claude/settings.local.json` | `~/.orca/bots/prancheta/.claude/settings.local.json` | cópia |
 | `orca/bot-prancheta/AGENTS.md` | `~/.orca/bots/prancheta/AGENTS.md` | cópia |
 | `orca/bot-prancheta/CLAUDE.md` | `~/.orca/bots/prancheta/CLAUDE.md` | cópia |
 | `orca/bot-prancheta/MEMORY.md` | `~/.orca/bots/prancheta/MEMORY.md` | cópia |
@@ -543,8 +565,16 @@ Cada arquivo deste repositório aparece abaixo com a origem. Os caminhos do mono
 | `orca/bot-prancheta/memory/journal/2026-11.md` | `~/.orca/bots/prancheta/memory/journal/2026-11.md` | cópia |
 | `orca/bot-prancheta/memory/mobbin-repertorio.md` | `~/.orca/bots/prancheta/memory/mobbin-repertorio.md` | cópia |
 | `orca/estado/automations-prancheta.json` | `~/Library/Application Support/Orca/profiles/local-default/profile-state.db (automations, id 2cfc7f2c…)` | extraído (só a linha da Prancheta; desligada) |
-| `orca/estado/bot-memory-history.json` | `~/Library/Application Support/Orca/bot-memory-history/10bccfe4-2184-494d-9b75-75d30dd1242f.json` | cópia |
+| `orca/estado/bot-memory-history.json` | `~/Library/Application Support/Orca/bot-memory-history/10bccfe4-….json` | cópia |
 | `orca/estado/bots-prancheta.json` | `~/Library/Application Support/Orca/profiles/local-default/profile-state.db (bots, folder prancheta)` | extraído |
 | `orca/forja-specs/acervo-inteiro.md` | `~/.orca/bots/forja/memory/specs/acervo-inteiro.md` | cópia |
 | `orca/forja-specs/capturar-l2-l4.md` | `~/.orca/bots/forja/memory/specs/capturar-l2-l4.md` | cópia |
+| `orca/forja-specs/forja-journal-2026-11.md` | `~/.orca/bots/forja/memory/journal/2026-11.md` | cópia |
+| `orca/forja-specs/gates.md` | `~/.orca/bots/forja/memory/specs/gates.md` | cópia |
 | `orca/forja-specs/p0-pacote-ia.md` | `~/.orca/bots/forja/memory/specs/p0-pacote-ia.md` | cópia |
+| `orca/outros-bots/SKILLS.md` | `~/.orca/bots/SKILLS.md` | cópia (cita a Prancheta) |
+| `orca/outros-bots/brasa-SOUL.md` | `~/.orca/bots/brasa/SOUL.md` | cópia (bot que delega à Prancheta) |
+| `orca/outros-bots/lumi-SOUL.md` | `~/.orca/bots/lumi/SOUL.md` | cópia (bot que delega à Prancheta) |
+| `orca/outros-bots/prisma-SOUL.md` | `~/.orca/bots/prisma/SOUL.md` | cópia (bot que delega à Prancheta) |
+| `orca/outros-bots/tinta-SOUL.md` | `~/.orca/bots/tinta/SOUL.md` | cópia (bot que delega à Prancheta) |
+| `orca/outros-bots/traco-SOUL.md` | `~/.orca/bots/traco/SOUL.md` | cópia (bot que delega à Prancheta) |

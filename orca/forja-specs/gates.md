@@ -1,0 +1,11 @@
+Tarefa (item 77 do Atlas; bloco "27/11 12:55, coordenador" + complemento): dois gates vermelhos barraram duas integrações. Leia antes ~/servicos/hub-orca/comum.md, o CLAUDE.md do repo e o fim de ~/servicos/hub-orca/recados/atlas.md (relato da falha).
+Árvores (uma por vez, nunca as duas ao mesmo tempo):
+A. /Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/helena-apresentacao (fix/helena-apresentacao, dcfb6886) — gate vermelho não identificado.
+B. /Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/prancheta-claude-bin (fix/prancheta-claude-bin, b2a8ffbe) — test/prancheta-site.test.mjs e test/sem-site.test.mjs, nos agentes.
+PASSO 1, ANTES de mudar qualquer código: rode SÓ `nice -n 10 npm run gates` em A, depois em B. Veja --desde em scripts/rodar-gates.mjs e informe contra qual base cada rodada comparou (main agora 00a16e0d; as branches partem de 0d479e06). NÃO faça rebase nem merge para esta repetição.
+- Se passar sem mudança: não conserte. Relate com o mesmo SHA, a saída anterior (ou diga que ela falta e qual relato registra a falha; não invente) e a nova, e ENFILEIRAR com a prova.
+- Se falhar de novo: diga qual gate e teste; ache a causa; conserte na própria árvore em commit NOVO, sem reescrever os anteriores. Código errado → conserte o código; teste exigindo regra removida de propósito → ajuste o teste e diga qual decisão mudou. Nunca apague, pule ou enfraqueça teste para passar.
+Regras fixas: Helena continua só "Helena, da Nexyo" e a trava contra "do atendimento da Nexyo" segue funcionando. Na prancheta, a mudança do agente e da revisão do site para Opus 5.5 é decisão do dono: não desfaça. Sem SQL.
+NUNCA rode `npm run integrar` (faz push na main). Sem push, merge, deploy, SQL; não mexa em fila nem banco, nada a lead, não toque na ponte instalada nem na árvore ponte-vigia-27-11.
+Se um commit novo mudar regra de texto enviado a lead, diga: precisa de nova revisão do Farol Hub (não abra). Informe o modelo usado (Opus).
+Relato no fim de ~/servicos/hub-orca/recados/atlas.md com data de `date`, por branch: gate, causa (ou "intermitente, verde sem mudança"), SHA, arquivo:linha, comando e resultado, base usada, arquivos alterados e se afeta regra de texto, ENFILEIRAR com SHA e prova ou o motivo. Não comece outra tarefa. Relato final a mim curto.

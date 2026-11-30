@@ -1,0 +1,56 @@
+{"agora":7722}
+50/7722 ok=28 erro=22
+100/7722 ok=67 erro=33
+150/7722 ok=97 erro=53
+50/7700 ok=39 erro=11
+100/7700 ok=85 erro=15
+150/7700 ok=131 erro=19
+200/7700 ok=172 erro=28
+250/7700 ok=222 erro=28
+{"agora":7462}
+50/7462 ok=39 erro=11
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /Users/mateusferreirabandeira/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=ImprovedCookieControls,LazyFrameLoading,GlobalMediaControls,DestroyProfileOnBrowserClose,MediaRouter,DialMediaRouteProvider,AcceptCHFrame,AutoExpandDetailsElement,CertificateTransparencyComponentUpdater,AvoidUnnecessaryBeforeUnloadCheckSync,Translate,HttpsUpgrades,PaintHolding,ThirdPartyStoragePartitioning,LensOverlay,PlzDedicatedWorker --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --enable-automation --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-use-zoom-for-dsf=false --use-angle --headless=old --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-gpu --hide-scrollbars --mute-audio --user-data-dir=/var/folders/y3/h9qkzy_j5qn9d_gq19mhgw040000gn/T/playwright_chromiumdev_profile-wA4R8n --remote-debugging-pipe --no-startup-window
+<launched> pid=55017
+[pid=55017] <process did exit: exitCode=null, signal=SIGTERM>
+[pid=55017] starting temporary directories cleanup
+Call log:
+  - <launching> /Users/mateusferreirabandeira/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=ImprovedCookieControls,LazyFrameLoading,GlobalMediaControls,DestroyProfileOnBrowserClose,MediaRouter,DialMediaRouteProvider,AcceptCHFrame,AutoExpandDetailsElement,CertificateTransparencyComponentUpdater,AvoidUnnecessaryBeforeUnloadCheckSync,Translate,HttpsUpgrades,PaintHolding,ThirdPartyStoragePartitioning,LensOverlay,PlzDedicatedWorker --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --enable-automation --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-use-zoom-for-dsf=false --use-angle --headless=old --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-gpu --hide-scrollbars --mute-audio --user-data-dir=/var/folders/y3/h9qkzy_j5qn9d_gq19mhgw040000gn/T/playwright_chromiumdev_profile-wA4R8n --remote-debugging-pipe --no-startup-window
+  - <launched> pid=55017
+  - [pid=55017] <process did exit: exitCode=null, signal=SIGTERM>
+  - [pid=55017] starting temporary directories cleanup
+
+    at abrir (/Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/coord-hub-c8197f/agentes/producao-sites/referencias/capturar.mjs:79:32)
+    at trabalhador (/Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/coord-hub-c8197f/agentes/producao-sites/referencias/capturar.mjs:85:103)
+    at async principal (/Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/coord-hub-c8197f/agentes/producao-sites/referencias/capturar.mjs:94:3)
+
+Node.js v24.18.0
+{"agora":7410}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /Users/mateusferreirabandeira/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=ImprovedCookieControls,LazyFrameLoading,GlobalMediaControls,DestroyProfileOnBrowserClose,MediaRouter,DialMediaRouteProvider,AcceptCHFrame,AutoExpandDetailsElement,CertificateTransparencyComponentUpdater,AvoidUnnecessaryBeforeUnloadCheckSync,Translate,HttpsUpgrades,PaintHolding,ThirdPartyStoragePartitioning,LensOverlay,PlzDedicatedWorker --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --enable-automation --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-use-zoom-for-dsf=false --use-angle --headless=old --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-gpu --hide-scrollbars --mute-audio --user-data-dir=/var/folders/y3/h9qkzy_j5qn9d_gq19mhgw040000gn/T/playwright_chromiumdev_profile-aP8Sqb --remote-debugging-pipe --no-startup-window
+<launched> pid=86178
+[pid=86178] <process did exit: exitCode=null, signal=SIGKILL>
+[pid=86178] starting temporary directories cleanup
+Call log:
+  - <launching> /Users/mateusferreirabandeira/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=ImprovedCookieControls,LazyFrameLoading,GlobalMediaControls,DestroyProfileOnBrowserClose,MediaRouter,DialMediaRouteProvider,AcceptCHFrame,AutoExpandDetailsElement,CertificateTransparencyComponentUpdater,AvoidUnnecessaryBeforeUnloadCheckSync,Translate,HttpsUpgrades,PaintHolding,ThirdPartyStoragePartitioning,LensOverlay,PlzDedicatedWorker --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --enable-automation --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-use-zoom-for-dsf=false --use-angle --headless=old --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-gpu --hide-scrollbars --mute-audio --user-data-dir=/var/folders/y3/h9qkzy_j5qn9d_gq19mhgw040000gn/T/playwright_chromiumdev_profile-aP8Sqb --remote-debugging-pipe --no-startup-window
+  - <launched> pid=86178
+  - [pid=86178] <process did exit: exitCode=null, signal=SIGKILL>
+  - [pid=86178] starting temporary directories cleanup
+
+    at abrir (/Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/coord-hub-c8197f/agentes/producao-sites/referencias/capturar.mjs:80:32)
+    at trabalhador (/Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/coord-hub-c8197f/agentes/producao-sites/referencias/capturar.mjs:86:103)
+    at async principal (/Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/coord-hub-c8197f/agentes/producao-sites/referencias/capturar.mjs:95:3)
+
+Node.js v24.18.0
