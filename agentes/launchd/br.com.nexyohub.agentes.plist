@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Modelo. Não copie à mão: agentes/launchd/instalar-daemon.sh troca os marcadores por caminhos absolutos
+     (o launchd não expande $HOME nem ~). O token e a chave do banco ficam em ~/.nexyo/hub-agentes.env (0600),
+     nunca aqui; o modelo do arquivo é agentes/hub-agentes.env.example. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>br.com.nexyohub.agentes</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>__RAIZ__/agentes/daemon.sh</string></array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>__PATH__</string><key>HUB_CLAUDE_BIN</key><string>__CLAUDE__</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/tmp/nexyo-agentes.out.log</string>
+  <key>StandardErrorPath</key><string>/tmp/nexyo-agentes.err.log</string>
+</dict>
+</plist>

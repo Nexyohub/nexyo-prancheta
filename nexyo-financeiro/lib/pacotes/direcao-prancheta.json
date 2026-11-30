@@ -1,0 +1,267 @@
+{
+  "$doc": "GERADO por agentes/prancheta-direcao.mjs (Prancheta, papel producao-sites). Validado por lib/pacotes/direcao.ts; nicho ausente usa a régua do código.",
+  "versao": 1,
+  "autor": "prancheta",
+  "modelo": "opus",
+  "gerado_em": "2026-11-23T17:28:59.112Z",
+  "custo": {
+    "tin": 17051,
+    "tout": 3967,
+    "usd": 0.1013,
+    "cobranca": "assinatura"
+  },
+  "nichos": {
+    "advocacia": {
+      "ordem": [
+        "sobre",
+        "depoimentos",
+        "servicos",
+        "cidade"
+      ],
+      "servicos": "Áreas de atuação",
+      "sobre": "O escritório",
+      "tom": "petroleo",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "neutro",
+        "heroi": "tipografico",
+        "densidade": "arejada",
+        "entrada": "heroi",
+        "prova": "destaque"
+      },
+      "motivo": "Cliente de advocacia escolhe por confiança: quem é e prova de terceiro antes das áreas; nome sóbrio, muito respiro, nenhum efeito."
+    },
+    "clinicas": {
+      "ordem": [
+        "servicos",
+        "sobre",
+        "depoimentos",
+        "cidade"
+      ],
+      "servicos": "Especialidades",
+      "sobre": "A clínica",
+      "tom": "pinho",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "pinho",
+        "heroi": "dividido",
+        "densidade": "padrao",
+        "entrada": "heroi",
+        "prova": "destaque"
+      },
+      "motivo": "Paciente procura a especialidade primeiro; a ficha ao lado do nome responde isso logo, e um depoimento em destaque dá a confiança."
+    },
+    "construtoras": {
+      "ordem": [
+        "servicos",
+        "sobre",
+        "depoimentos",
+        "cidade"
+      ],
+      "servicos": "O que fazemos",
+      "sobre": "A empresa",
+      "tom": "petroleo",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "alternado",
+        "acento": "neutro",
+        "heroi": "painel",
+        "densidade": "padrao",
+        "entrada": "secoes",
+        "prova": "lista"
+      },
+      "motivo": "Quem contrata obra quer ver o escopo e depois a empresa; faixas alternadas dão peso sólido sem exagero."
+    },
+    "arquitetura": {
+      "ordem": [
+        "sobre",
+        "depoimentos",
+        "servicos",
+        "cidade"
+      ],
+      "servicos": "O que fazemos",
+      "sobre": "O escritório",
+      "tom": "petroleo",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "neutro",
+        "heroi": "tipografico",
+        "densidade": "arejada",
+        "entrada": "secoes",
+        "prova": "destaque"
+      },
+      "motivo": "Arquitetura vende olhar autoral: o escritório e quem o recomenda vêm primeiro, com página limpa e arejada, sem foto observada."
+    },
+    "imoveis": {
+      "ordem": [
+        "servicos",
+        "cidade",
+        "sobre",
+        "depoimentos"
+      ],
+      "servicos": "O que oferecemos",
+      "sobre": "A empresa",
+      "tom": "petroleo",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "neutro",
+        "heroi": "dividido",
+        "densidade": "padrao",
+        "entrada": "heroi",
+        "prova": "lista"
+      },
+      "motivo": "Em imóveis, a região atendida pesa tanto quanto a oferta; o que oferece e onde atua vêm antes da empresa, e a visita é agendada."
+    },
+    "creators": {
+      "ordem": [
+        "sobre",
+        "depoimentos",
+        "servicos",
+        "cidade"
+      ],
+      "servicos": "O que oferecemos",
+      "sobre": "Sobre",
+      "tom": "ametista",
+      "plataforma": "checkout",
+      "estilo": {
+        "ritmo": "alternado",
+        "acento": "ametista",
+        "heroi": "tipografico",
+        "densidade": "padrao",
+        "entrada": "secoes",
+        "prova": "destaque"
+      },
+      "motivo": "Creator é a própria marca: o nome grande e quem é abrem a página, prova de público sobe, e o que vende fecha em checkout."
+    },
+    "produtoras": {
+      "ordem": [
+        "sobre",
+        "depoimentos",
+        "servicos",
+        "cidade"
+      ],
+      "servicos": "O que fazemos",
+      "sobre": "A produtora",
+      "tom": "ametista",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "alternado",
+        "acento": "ametista",
+        "heroi": "painel",
+        "densidade": "arejada",
+        "entrada": "secoes",
+        "prova": "destaque"
+      },
+      "motivo": "Produtora vende repertório e reputação; ritmo escuro e claro lembra tela de projeção, e o job começa com conversa agendada."
+    },
+    "servicos": {
+      "ordem": [
+        "servicos",
+        "sobre",
+        "depoimentos",
+        "cidade"
+      ],
+      "servicos": "Serviços",
+      "sobre": "Sobre",
+      "tom": "pinho",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "pinho",
+        "heroi": "dividido",
+        "densidade": "padrao",
+        "entrada": "heroi",
+        "prova": "lista"
+      },
+      "motivo": "Quem busca um serviço quer saber logo se é atendido; a ficha de serviços ao lado do nome responde antes de qualquer outra coisa."
+    },
+    "comercio": {
+      "ordem": [
+        "servicos",
+        "cidade",
+        "sobre",
+        "depoimentos"
+      ],
+      "servicos": "Produtos",
+      "sobre": "A loja",
+      "tom": "laranja",
+      "plataforma": "checkout",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "laranja",
+        "heroi": "dividido",
+        "densidade": "compacta",
+        "entrada": "heroi",
+        "prova": "lista"
+      },
+      "motivo": "Loja de rua: produto e endereço decidem a visita; página quente e compacta, com a demo fechando em checkout."
+    },
+    "alimentacao": {
+      "ordem": [
+        "servicos",
+        "cidade",
+        "depoimentos",
+        "sobre"
+      ],
+      "servicos": "Cardápio",
+      "sobre": "A casa",
+      "tom": "laranja",
+      "plataforma": "checkout",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "laranja",
+        "heroi": "dividido",
+        "densidade": "compacta",
+        "entrada": "heroi",
+        "prova": "destaque"
+      },
+      "motivo": "Quem come escolhe pelo cardápio, pelo endereço e pela opinião de outros clientes; a história da casa vem por último."
+    },
+    "industria": {
+      "ordem": [
+        "servicos",
+        "sobre",
+        "depoimentos",
+        "cidade"
+      ],
+      "servicos": "O que fazemos",
+      "sobre": "A empresa",
+      "tom": "petroleo",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "neutro",
+        "heroi": "dividido",
+        "densidade": "padrao",
+        "entrada": "heroi",
+        "prova": "lista"
+      },
+      "motivo": "Comprador B2B quer a capacidade em uma olhada; a ficha objetiva ao lado do nome e o tom sóbrio servem melhor que efeito."
+    },
+    "locais": {
+      "ordem": [
+        "servicos",
+        "cidade",
+        "sobre",
+        "depoimentos"
+      ],
+      "servicos": "O que oferecemos",
+      "sobre": "Sobre",
+      "tom": "pinho",
+      "plataforma": "agendamento",
+      "estilo": {
+        "ritmo": "claro",
+        "acento": "pinho",
+        "heroi": "dividido",
+        "densidade": "padrao",
+        "entrada": "heroi",
+        "prova": "destaque"
+      },
+      "motivo": "Lugar local se escolhe pelo que oferece e por onde fica; o tom pinho acolhe, e a demo mostra reserva por agendamento."
+    }
+  }
+}

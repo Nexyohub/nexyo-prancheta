@@ -1,0 +1,682 @@
+/* Páginas públicas do pacote: /p/<token>/demo e /p/<token>/site.
+   Prefixo `pk-`: nada daqui casa com as classes do dash (nx-*, crm-*) nem com as da proposta (/p/<token>).
+   Cor, raio, duração e curva só por var(--*) de app/ui/tokens.css. O vidro (`vidro-forte`, `vidro-estatico`) vem de
+   app/ui/noite-e-vidro.css e é posto na marcação; esta folha só cuida de forma e ritmo.
+   Duas superfícies de propósito: a demo é Noite (a voz da Nexyo mostrando uma coisa); o site proposto é claro
+   (a voz da empresa), com a faixa escura da Nexyo por cima dizendo que é proposta. */
+
+.pk {
+  min-height: 100dvh;
+  font-family: var(--nx-font);
+  font-size: var(--nx-fs-callout);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.pk :where(h1, h2, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
+.pk :where(ul, ol) { list-style: none; }
+.pk :where(a) { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.pk :where(button) { font: inherit; }
+.pk :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.pk-so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ═══ Demo ═══════════════════════════════════════════════════════════════ */
+
+.pk-demo {
+  /* Acento da peça (direção da Prancheta): sem escolha, o pinho de sempre. */
+  --pk-acento: var(--pinho-escuro);
+  --pk-acento-claro: var(--pinho);
+  /* Texto sobre o acento (balão do visitante, avatar, passo feito): na Noite é o osso; na direção do lead, o fundo. */
+  --pk-sobre-acento: var(--osso);
+  --pk-respiro-demo: 88px;
+  display: flex;
+  flex-direction: column;
+  color: var(--osso);
+  background: var(--abismo);
+}
+.pk-demo[data-acento="ametista"] { --pk-acento: var(--ametista-escura); --pk-acento-claro: var(--ametista); }
+.pk-demo[data-acento="laranja"] { --pk-acento: var(--laranja-escuro); --pk-acento-claro: var(--laranja); }
+.pk-demo[data-densidade="compacta"] { --pk-respiro-demo: 56px; }
+.pk-demo[data-densidade="arejada"] { --pk-respiro-demo: 128px; }
+.pk-demo[data-acento]:not([data-acento="neutro"]) .pk-botao:not(.pk-botao--quieto) { background: var(--pk-acento-claro); border-color: var(--pk-acento-claro); color: var(--abismo); }
+.pk-demo[data-acento]:not([data-acento="neutro"]) .pk-botao:not(.pk-botao--quieto):hover:not(:disabled) { background: var(--osso); border-color: var(--osso); }
+.pk-demo ::selection { background: var(--pk-acento); color: var(--pk-sobre-acento); }
+/* A direção visual do lead (Prancheta), a MESMA do site: a demo troca a Noite pelas 4 cores e 2 fontes (--pk-v-*).
+   TODO token de cor que a demo usa (e os dos vidros `vidro-estatico` e `vidro-forte` da marcação) deriva das 4 cores aqui;
+   o teste cores-da-direcao.test.ts lê esta folha e confere a lista e o contraste AA. Os pares que a validação da direção
+   mede (texto/fundo, texto/apoio, fundo/acento) são os únicos usados: texto no fundo e no apoio, fundo sobre o acento.
+   Os painéis de vidro viram opacos no fundo (o vidro escuro da Noite com texto escuro por cima não se lê). */
+.pk-demo[data-visual] {
+  --abismo: var(--pk-v-fundo);
+  --osso: var(--pk-v-texto);
+  --nevoa: var(--pk-v-texto);
+  --gelo: var(--pk-v-texto);
+  --gelo-escuro: color-mix(in oklab, var(--pk-v-texto) 45%, var(--pk-v-fundo));
+  --aco: var(--pk-v-apoio);
+  --laranja: var(--pk-v-texto);
+  --laranja-luz: var(--pk-v-apoio);
+  --pk-acento: var(--pk-v-acento);
+  --pk-acento-claro: var(--pk-v-acento);
+  --pk-sobre-acento: var(--pk-v-fundo);
+  --vidro-borda: color-mix(in oklab, var(--pk-v-texto) 16%, transparent);
+  --vidro-tinta: color-mix(in oklab, var(--pk-v-texto) 6%, transparent);
+  --vidro-afundado: var(--pk-v-apoio);
+  --vidro-afundado-sombra: none;
+  --vidro-tinta-estatica: var(--pk-v-fundo);
+  --vidro-forte-tinta: var(--pk-v-fundo);
+  --vidro-opaco: var(--pk-v-fundo);
+  --vidro-especular: transparent;
+  --vidro-aresta-topo: transparent;
+  --vidro-aresta-base: color-mix(in oklab, var(--pk-v-texto) 10%, transparent);
+  --vidro-sombra: 0 1px 2px color-mix(in oklab, var(--pk-v-texto) 10%, transparent), 0 10px 30px color-mix(in oklab, var(--pk-v-texto) 8%, transparent);
+  --vidro-forte-sombra: var(--vidro-sombra);
+  --vidro-anel-topo: color-mix(in oklab, var(--pk-v-texto) 12%, transparent);
+  --vidro-anel-meio: color-mix(in oklab, var(--pk-v-texto) 6%, transparent);
+  --vidro-anel-base: color-mix(in oklab, var(--pk-v-texto) 18%, transparent);
+  --vidro-anel-nitido: var(--pk-v-texto);
+  --vidro-forte-brilho: 1;
+  background: var(--pk-v-fundo);
+  color: var(--pk-v-texto);
+  font-family: var(--pk-v-fonte-corpo);
+}
+.pk-demo[data-visual] :is(h1, h2, h3) { font-family: var(--pk-v-fonte-titulo); }
+.pk-demo[data-visual] .pk-botao:not(.pk-botao--quieto) { background: var(--pk-v-acento); border-color: var(--pk-v-acento); color: var(--pk-v-fundo); }
+
+.pk-topo { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; padding: var(--nx-s-3) var(--nx-s-4) 0; pointer-events: none; }
+.pk-topo-pilula {
+  pointer-events: auto;
+  position: relative;
+  max-width: 100%;
+  padding: var(--nx-s-2) var(--nx-s-5);
+  border-radius: var(--raio-lg);
+  font-size: var(--nx-fs-footnote);
+  line-height: 20px;
+  text-align: center;
+  color: var(--osso);
+}
+.pk-topo-pilula strong { font-weight: 600; }
+.pk-topo-autor { margin-left: .35em; color: var(--nevoa); white-space: nowrap; }
+
+/* Sem `flex: 1`: com o `min-height: 100dvh` da raiz, o corpo esticava até a altura da janela e abria vazio entre o
+   palco e o rodapé numa janela alta (4/5 do print de 375 do b2cfbd46). A sobra fica abaixo do rodapé, no fundo da raiz. */
+.pk-demo-corpo { width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--nx-s-10) var(--nx-s-4) var(--nx-s-12); display: grid; gap: var(--nx-s-8); align-content: start; }
+.pk-demo-contexto, .pk-demo-palco { min-width: 0; }
+.pk-demo-contexto h1 { font-size: var(--nx-fs-large-title); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; overflow-wrap: break-word; }
+.pk-demo-achado { margin-top: var(--nx-s-5); max-width: 34ch; font-size: var(--nx-fs-title-3); line-height: 1.4; color: var(--gelo); overflow-wrap: anywhere; }
+.pk-demo-achado-rotulo { display: block; margin-bottom: var(--nx-s-1); font-size: var(--nx-fs-footnote); line-height: 20px; color: var(--nevoa); }
+.pk-demo-evidencia { margin-top: var(--nx-s-3); max-width: 34ch; font-size: var(--nx-fs-title-3); line-height: 1.4; color: var(--gelo); overflow-wrap: anywhere; }
+.pk-demo-origem { margin-top: var(--nx-s-2); font-size: var(--nx-fs-footnote); line-height: 20px; color: var(--nevoa); overflow-wrap: anywhere; }
+.pk-demo-como { margin-top: var(--nx-s-8); padding-top: var(--nx-s-6); max-width: 46ch; border-top: 1px solid var(--vidro-borda); font-size: var(--nx-fs-callout); line-height: 1.55; color: var(--nevoa); }
+
+.pk-painel { border-radius: var(--raio-xl); overflow: hidden; }
+
+/* A conversa */
+.pk-chat { display: flex; flex-direction: column; height: clamp(480px, 74dvh, 660px); }
+.pk-chat-cab { display: flex; align-items: center; gap: var(--nx-s-3); padding: var(--nx-s-4) var(--nx-s-5); border-bottom: 1px solid var(--vidro-borda); }
+.pk-chat-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--pk-acento); color: var(--pk-sobre-acento); font-weight: 600; }
+.pk-chat-cab p { display: grid; min-width: 0; }
+.pk-chat-cab strong { font-size: var(--nx-fs-subheadline); line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-chat-cab span:not(.pk-chat-avatar) { font-size: var(--nx-fs-footnote); line-height: 18px; color: var(--nevoa); }
+
+.pk-chat-fio {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--aco) transparent;
+  padding: var(--nx-s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-s-3);
+}
+.pk-chat-fio:focus-visible { outline-offset: -4px; }
+.pk-chat-aviso { align-self: center; max-width: 34ch; padding: var(--nx-s-2) var(--nx-s-3); border-radius: var(--raio-xs); background: var(--vidro-afundado); font-size: var(--nx-fs-footnote); line-height: 18px; text-align: center; color: var(--nevoa); }
+
+.pk-fala { display: grid; gap: var(--nx-s-1); max-width: 86%; animation: pk-surgir var(--nx-dur-sheet) var(--nx-ease-quint) both; }
+.pk-fala--visitante { align-self: flex-end; justify-items: end; }
+.pk-fala--agente { align-self: flex-start; justify-items: start; }
+.pk-balao { padding: var(--nx-s-2) var(--nx-s-4); border-radius: var(--raio-md); font-size: var(--nx-fs-subheadline); line-height: 1.4; overflow-wrap: anywhere; }
+.pk-fala--visitante .pk-balao { background: var(--pk-acento); color: var(--pk-sobre-acento); border-bottom-right-radius: var(--raio-2xs); }
+.pk-fala--agente .pk-balao { background: var(--aco); color: var(--osso); border-bottom-left-radius: var(--raio-2xs); }
+.pk-fala-nota { display: flex; align-items: flex-start; gap: var(--nx-s-1); font-size: var(--nx-fs-caption-1); line-height: 16px; color: var(--nevoa); overflow-wrap: anywhere; }
+.pk-fala-nota svg { flex: none; }
+
+.pk-digitando { display: inline-flex; align-items: center; gap: var(--nx-s-1); min-height: 41px; }
+.pk-digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--nevoa); }
+
+.pk-chat-perguntas { display: grid; gap: var(--nx-s-3); padding: var(--nx-s-4) var(--nx-s-5) var(--nx-s-5); border-top: 1px solid var(--vidro-borda); background: var(--vidro-afundado); }
+.pk-chat-perguntas > p { font-size: var(--nx-fs-footnote); line-height: 18px; color: var(--nevoa); }
+.pk-chat-perguntas ul, .pk-opcoes { display: flex; flex-wrap: wrap; gap: var(--nx-s-2); }
+.pk-chat-perguntas .pk-botao { justify-self: start; }
+
+.pk-chip {
+  min-height: 44px;
+  padding: var(--nx-s-2) var(--nx-s-4);
+  border: 1px solid var(--gelo-escuro);
+  border-radius: var(--raio-lg);
+  background: transparent;
+  color: var(--osso);
+  font-size: var(--nx-fs-subheadline);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--nx-dur-fast) var(--nx-ease);
+}
+.pk-chip:hover:not(:disabled) { background: var(--vidro-tinta); }
+.pk-chip:active:not(:disabled) { transform: scale(.98); }
+.pk-chip:disabled { cursor: default; }
+.pk-chip[data-feita] { border-color: transparent; background: var(--vidro-afundado); color: var(--nevoa); }
+.pk-chip[aria-pressed="true"] { border-color: var(--osso); background: var(--osso); color: var(--abismo); }
+
+.pk-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nx-s-2);
+  min-height: 44px;
+  padding: var(--nx-s-2) var(--nx-s-5);
+  border: 1px solid transparent;
+  border-radius: var(--raio-full);
+  background: var(--osso);
+  color: var(--abismo);
+  font-size: var(--nx-fs-subheadline);
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--nx-dur-fast) var(--nx-ease);
+}
+.pk-botao:hover:not(:disabled) { background: var(--gelo); }
+.pk-botao:active:not(:disabled) { transform: scale(.97); }
+.pk-botao:disabled { opacity: .4; cursor: default; }
+.pk-botao--quieto { background: transparent; color: var(--osso); border-color: var(--gelo-escuro); }
+.pk-botao--quieto:hover:not(:disabled) { background: var(--vidro-tinta); }
+
+.pk-sem-perguntas { display: grid; gap: var(--nx-s-4); padding: var(--nx-s-8) var(--nx-s-6); font-size: var(--nx-fs-callout); line-height: 1.5; color: var(--gelo); }
+.pk-sem-perguntas svg { color: var(--nevoa); }
+
+/* Fluxos ilustrativos */
+.pk-fluxo { display: grid; gap: var(--nx-s-6); padding: var(--nx-s-6); }
+.pk-fluxo-cab { display: flex; align-items: center; justify-content: space-between; gap: var(--nx-s-3); }
+.pk-fluxo-cab strong { font-size: var(--nx-fs-body); line-height: 22px; font-weight: 600; }
+.pk-selo { padding: var(--nx-s-1) var(--nx-s-2); border-radius: var(--raio-full); background: var(--laranja-luz); color: var(--laranja); font-size: var(--nx-fs-caption-1); line-height: 16px; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+
+.pk-trilho { display: grid; gap: var(--nx-s-1); }
+.pk-trilho li { display: flex; align-items: center; gap: var(--nx-s-3); min-height: 44px; font-size: var(--nx-fs-subheadline); line-height: 20px; color: var(--nevoa); }
+.pk-trilho-marca { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gelo-escuro); font-size: var(--nx-fs-footnote); font-variant-numeric: tabular-nums; }
+.pk-trilho li[data-estado="atual"] { color: var(--osso); font-weight: 500; }
+.pk-trilho li[data-estado="atual"] .pk-trilho-marca { background: var(--osso); border-color: var(--osso); color: var(--abismo); }
+.pk-trilho li[data-estado="feito"] .pk-trilho-marca { background: var(--pk-acento); border-color: var(--pk-acento); color: var(--pk-sobre-acento); }
+
+.pk-fluxo-cena { min-height: 72px; font-size: var(--nx-fs-subheadline); line-height: 1.5; color: var(--gelo); }
+.pk-fluxo-acoes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--nx-s-2); }
+.pk-fluxo-acoes > :only-child { margin-left: auto; }
+
+.pk-campos { display: grid; gap: var(--nx-s-3); }
+.pk-campos > div { display: grid; gap: var(--nx-s-1); }
+.pk-campos dt { font-size: var(--nx-fs-footnote); line-height: 18px; color: var(--nevoa); }
+.pk-campos dd { height: 44px; border-radius: var(--raio-sm); background: var(--vidro-afundado); box-shadow: var(--vidro-afundado-sombra); }
+.pk-campos[data-enviado] dd { opacity: .5; }
+
+.pk-segmento { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nx-s-1); padding: var(--nx-s-1); border-radius: var(--raio-full); background: var(--vidro-afundado); }
+.pk-segmento button { min-height: 44px; border: 0; border-radius: var(--raio-full); background: transparent; color: var(--nevoa); font-size: var(--nx-fs-subheadline); cursor: pointer; }
+.pk-segmento button[aria-pressed="true"] { background: var(--osso); color: var(--abismo); font-weight: 500; }
+
+.pk-lado h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-s-2); font-size: var(--nx-fs-title-2); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; color: var(--osso); }
+.pk-lado > p { margin-top: var(--nx-s-2); overflow-wrap: anywhere; }
+.pk-lista-feita { display: grid; gap: var(--nx-s-3); margin-top: var(--nx-s-4); }
+.pk-lista-feita li { display: flex; align-items: flex-start; gap: var(--nx-s-2); }
+.pk-lista-feita svg { flex: none; margin-top: var(--nx-s-1); color: var(--pk-acento-claro); }
+
+.pk-demo-rodape { width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--nx-s-8) var(--nx-s-4) var(--nx-s-12); display: grid; gap: var(--nx-s-5); border-top: 1px solid var(--vidro-borda); font-size: var(--nx-fs-footnote); line-height: 20px; color: var(--nevoa); }
+.pk-demo-rodape h2 { font-size: var(--nx-fs-footnote); line-height: 20px; font-weight: 500; color: var(--osso); }
+.pk-demo-fontes { display: grid; gap: var(--nx-s-3); }
+.pk-demo-fontes li { display: grid; gap: var(--nx-s-1); min-width: 0; }
+.pk-demo-fontes q { quotes: "“" "”"; color: var(--gelo); }
+.pk-demo-fontes span, .pk-demo-nota { overflow-wrap: anywhere; }
+.pk-demo-nota { max-width: 72ch; }
+
+@media (min-width: 900px) {
+  .pk-demo-corpo { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 72px; padding: var(--pk-respiro-demo) var(--nx-s-10) 96px; }
+  .pk-demo-contexto { position: sticky; top: 104px; }
+  .pk-demo-rodape { padding-inline: var(--nx-s-10); }
+  .pk-demo-fontes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; }
+}
+
+/* ═══ Site proposto ══════════════════════════════════════════════════════ */
+
+html:has(.pk-site) { background: var(--luz); }
+.pk-site {
+  --tom: var(--petroleo);
+  --tom-titulo: var(--petroleo);
+  --tom-claro: var(--osso);
+  --tom-suave: color-mix(in oklab, var(--tom) 5%, var(--luz));
+  /* Acento (1 por peça): neutro = os botões em noite/luz de sempre. Respiro = o padding vertical das seções. */
+  --acento-escuro: var(--noite);
+  --acento-claro: var(--luz);
+  --pk-respiro: 72px;
+  background: var(--luz);
+  color: var(--noite);
+}
+.pk-site[data-tom="pinho"] { --tom: var(--pinho-escuro); --tom-titulo: var(--pinho-escuro); --tom-claro: var(--pinho); }
+.pk-site[data-tom="ametista"] { --tom: var(--ametista-escura); --tom-titulo: var(--ametista-escura); --tom-claro: var(--ametista); }
+.pk-site[data-tom="laranja"] { --tom: var(--laranja-escuro); --tom-titulo: var(--laranja-escuro); --tom-claro: var(--laranja); }
+.pk-site[data-acento="pinho"] { --acento-escuro: var(--pinho-escuro); --acento-claro: var(--pinho); }
+.pk-site[data-acento="ametista"] { --acento-escuro: var(--ametista-escura); --acento-claro: var(--ametista); }
+.pk-site[data-acento="laranja"] { --acento-escuro: var(--laranja-escuro); --acento-claro: var(--laranja); }
+.pk-site[data-densidade="compacta"] { --pk-respiro: 56px; }
+.pk-site[data-densidade="arejada"] { --pk-respiro: 96px; }
+.pk-site ::selection { background: var(--tom); color: var(--luz); }
+.pk-site [id] { scroll-margin-top: 56px; }
+
+.pk-faixa { position: sticky; top: 0; z-index: 10; padding: var(--nx-s-2) var(--nx-s-4); background: var(--abismo); color: var(--nevoa); font-size: var(--nx-fs-footnote); line-height: 18px; text-align: center; }
+.pk-faixa strong { font-weight: 500; color: var(--osso); }
+
+.pk-site-cab { display: flex; align-items: center; gap: var(--nx-s-6); max-width: 1280px; margin: 0 auto; padding: var(--nx-s-3) var(--nx-s-5); }
+/* o nome inteiro, sem reticências (dono, 25/11: "Clínica Exemplo Od…" a 375 px): no celular, um passo menor do DS e quebra de linha por palavra */
+.pk-site-marca { min-width: 0; margin-right: auto; font-size: var(--nx-fs-subheadline); line-height: var(--nx-lh-subheadline); font-weight: 600; letter-spacing: -0.02em; text-decoration: none; white-space: normal; overflow-wrap: break-word; text-wrap: balance; }
+a.pk-site-marca { display: flex; align-items: center; min-height: 44px; }
+.pk-site-cab .pk-site-cta { flex-shrink: 0; }
+@media (min-width: 760px) { .pk-site-marca { font-size: var(--nx-fs-body); line-height: var(--nx-lh-body); } }
+.pk-site-cab nav { display: none; }
+.pk-site-cab nav ul { display: flex; gap: var(--nx-s-6); }
+.pk-site-cab nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--nx-fs-subheadline); color: var(--ardosia); text-decoration: none; }
+.pk-site-cab nav a:hover { color: var(--noite); }
+
+.pk-site-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-s-2);
+  min-height: 52px;
+  padding: var(--nx-s-3) var(--nx-s-6);
+  border-radius: var(--raio-full);
+  background: var(--luz);
+  color: var(--noite);
+  font-size: var(--nx-fs-body);
+  line-height: 24px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--nx-dur-fast) var(--nx-ease);
+}
+.pk-site-cta:hover { background: var(--bruma); }
+.pk-site-cta:active { transform: scale(.97); }
+.pk-site-cta svg { transition: transform var(--nx-dur-sheet) var(--nx-ease-quint); }
+.pk-site-cta:hover svg { transform: translateX(4px); }
+.pk-site-cta--cab { flex: none; min-height: 44px; padding: var(--nx-s-2) var(--nx-s-4); background: var(--acento-escuro); color: var(--luz); font-size: var(--nx-fs-subheadline); line-height: 20px; }
+.pk-site-cta--cab:hover { background: var(--petroleo); }
+/* Com acento, o botão sobre fundo escuro ganha a cor clara da família (texto noite, contraste AA). */
+.pk-site[data-acento]:not([data-acento="neutro"]) .pk-site-hero .pk-site-cta { background: var(--acento-claro); }
+.pk-site[data-acento]:not([data-acento="neutro"]) .pk-site-hero .pk-site-cta:hover { background: var(--luz); }
+
+.pk-site-hero { position: relative; margin: 0 var(--nx-s-2); border-radius: var(--raio-xl); overflow: hidden; background: var(--tom); color: var(--luz); }
+.pk-site-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 100% 0%, var(--vidro-aresta-topo), transparent 58%); }
+.pk-site-hero-miolo { position: relative; z-index: 1; max-width: 1280px; min-height: min(62dvh, 560px); margin: 0 auto; padding: 96px var(--nx-s-5) var(--nx-s-6); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--nx-s-6); }
+.pk-site-hero-titulo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nx-s-6); min-width: 0; }
+.pk-site-hero h1 { max-width: 14ch; font-size: var(--nx-fs-large-title); line-height: .98; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; overflow-wrap: break-word; }
+/* A faixa do Sobre não encosta nos cantos arredondados do hero. */
+.pk-site-hero + .pk-site-sobre { margin-top: var(--nx-s-6); }
+.pk-site-local { display: inline-flex; align-items: center; gap: var(--nx-s-2); font-size: var(--nx-fs-callout); line-height: 24px; }
+/* Título e subtítulo da direção da Prancheta (`site.pagina`): abaixo do nome, na fonte de título, com medida curta. */
+.pk-site-hero-chamada { max-width: 24ch; font-size: var(--nx-fs-title-1); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; }
+.pk-site-hero-sub { max-width: 52ch; font-size: var(--nx-fs-body); line-height: 1.5; opacity: .86; text-wrap: pretty; }
+.pk-site[data-visual] .pk-site-hero-chamada { font-family: var(--pk-v-fonte-titulo); }
+.pk-site-hero-titulo > :nth-child(4) { animation-delay: 240ms; }
+.pk-site-hero-titulo > :nth-child(5) { animation-delay: 320ms; }
+.pk-site-hero-titulo > * { animation: pk-erguer var(--nx-dur-entrada) var(--nx-ease-quint) both; }
+.pk-site-hero-titulo > :nth-child(2) { animation-delay: 80ms; }
+.pk-site-hero-titulo > :nth-child(3) { animation-delay: 160ms; }
+
+.pk-site-secao { max-width: 1280px; margin: 0 auto; padding: var(--pk-respiro) var(--nx-s-5); display: grid; gap: var(--nx-s-6); }
+.pk-site-secao > * { min-width: 0; }
+.pk-site-secao h2 { font-size: var(--nx-fs-large-title); line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; color: var(--tom-titulo); text-wrap: balance; }
+
+.pk-site-servicos ul, .pk-site-destaques ul { border-top: 1px solid var(--linha-clara-forte); }
+.pk-site-servicos li, .pk-site-destaques li { padding: var(--nx-s-5) 0; border-bottom: 1px solid var(--linha-clara-forte); font-size: var(--nx-fs-title-1); line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+
+.pk-site-sobre { position: relative; isolation: isolate; }
+.pk-site-sobre::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--tom-suave); }
+.pk-site-sobre p { max-width: 30em; font-size: var(--nx-fs-title-1); line-height: 1.4; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+
+/* Texto recriado do site atual: chamada (a frase de destaque do próprio site) e parágrafos em medida de leitura. */
+.pk-site-texto { display: grid; gap: var(--nx-s-5); align-content: start; min-width: 0; }
+.pk-site-texto > p { max-width: 62ch; font-size: var(--nx-fs-body); line-height: 1.65; overflow-wrap: anywhere; }
+.pk-site-texto > .pk-site-chamada { max-width: 30ch; font-size: var(--nx-fs-title-1); line-height: 1.3; letter-spacing: -0.015em; font-weight: 500; text-wrap: balance; }
+.pk-site-texto > ul { margin-top: var(--nx-s-2); }
+.pk-site-sobre[data-origem="site"] .pk-site-texto > p:not(.pk-site-chamada) { font-size: var(--nx-fs-body); line-height: 1.65; letter-spacing: 0; }
+.pk-site-cidade p { font-size: var(--nx-fs-large-title); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; overflow-wrap: break-word; }
+
+.pk-site-depoimentos ul { display: grid; gap: var(--nx-s-10); }
+.pk-site-depoimentos figure { padding-top: var(--nx-s-6); border-top: 1px solid var(--linha-clara-forte); }
+.pk-site-depoimentos blockquote p { font-size: var(--nx-fs-title-2); line-height: 1.45; overflow-wrap: anywhere; }
+.pk-site-depoimentos figcaption { margin-top: var(--nx-s-4); font-size: var(--nx-fs-footnote); line-height: 20px; color: var(--ardosia); overflow-wrap: anywhere; }
+.pk-site-depoimentos figcaption strong { font-weight: 600; color: var(--noite); }
+
+.pk-site-contato { margin: var(--nx-s-6) var(--nx-s-2) 0; padding: 72px var(--nx-s-5); border-radius: var(--raio-xl); background: var(--tom); color: var(--luz); }
+.pk-site-contato h2 { font-size: var(--nx-fs-large-title); line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; }
+.pk-site-nota { margin-top: var(--nx-s-6); max-width: 56ch; padding: var(--nx-s-3) var(--nx-s-4); border: 1px dashed color-mix(in oklab, var(--luz) 55%, transparent); border-radius: var(--raio-sm); font-size: var(--nx-fs-footnote); line-height: 20px; }
+
+.pk-site-rodape { max-width: 1280px; margin: 0 auto; padding: var(--nx-s-10) var(--nx-s-5) 56px; display: grid; gap: var(--nx-s-6); font-size: var(--nx-fs-footnote); line-height: 20px; color: var(--ardosia); }
+.pk-site-rodape .pk-site-marca { color: var(--noite); white-space: normal; }
+.pk-site-rodape h2 { margin-bottom: var(--nx-s-1); font-size: var(--nx-fs-footnote); line-height: 18px; font-weight: 500; color: var(--noite); }
+.pk-site-rodape ul { display: grid; gap: var(--nx-s-1); }
+.pk-demo-origem a, .pk-demo-evidencia a, .pk-demo-como a, .pk-site-depoimentos figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+.pk-site-rodape li { overflow-wrap: anywhere; }
+.pk-site-rodape li a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 760px) {
+  .pk-site-cab nav { display: block; }
+  .pk-site-depoimentos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--nx-s-12); }
+}
+@media (min-width: 900px) {
+  .pk-site-cab { padding: var(--nx-s-4) var(--nx-s-10); }
+  .pk-site-hero { margin: 0 var(--nx-s-4); }
+  .pk-site-hero-miolo { padding: 120px var(--nx-s-10) var(--nx-s-12); gap: var(--nx-s-8); }
+  .pk-site { --pk-respiro: 120px; }
+  .pk-site[data-densidade="compacta"] { --pk-respiro: 80px; }
+  .pk-site[data-densidade="arejada"] { --pk-respiro: 168px; }
+  .pk-site-secao { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--nx-s-12); padding: var(--pk-respiro) var(--nx-s-10); }
+  .pk-site-hero-titulo { gap: var(--nx-s-8); }
+  .pk-site[data-heroi="dividido"] .pk-site-hero-miolo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--nx-s-12); }
+  .pk-site-numeros { padding: var(--nx-s-8) var(--nx-s-10); }
+  .pk-site-antes-par { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--nx-s-12); }
+  .pk-site-contato { margin: var(--nx-s-6) var(--nx-s-4) 0; padding: 120px var(--nx-s-10); }
+  .pk-site-contato > * { margin-left: max(0px, (100% - 1200px) / 2); }
+  .pk-site-rodape { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: var(--nx-s-12); padding: 56px var(--nx-s-10) 72px; }
+}
+
+/* ═══ Variações da peça (direção da Prancheta) ═══════════════════════════
+   Cada uma é um data-* na raiz do site. Sem data-*, vale o visual de cima (o padrão). Só tokens. */
+
+/* Herói dividido: o nome à esquerda, a ficha do que foi observado à direita. */
+.pk-site-ficha { width: 100%; display: grid; border-top: 1px solid color-mix(in oklab, var(--luz) 32%, transparent); }
+.pk-site-ficha li { padding: var(--nx-s-4) 0; border-bottom: 1px solid color-mix(in oklab, var(--luz) 32%, transparent); font-size: var(--nx-fs-title-3); line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere; animation: pk-erguer var(--nx-dur-entrada) var(--nx-ease-quint) 240ms both; }
+
+/* Herói tipográfico: sem painel; o nome na cor do tom sobre o claro, com uma régua fina embaixo. */
+.pk-site[data-heroi="tipografico"] .pk-site-hero { margin: 0; border-radius: 0; background: transparent; color: var(--noite); }
+.pk-site[data-heroi="tipografico"] .pk-site-hero::after { display: none; }
+.pk-site[data-heroi="tipografico"] .pk-site-hero-miolo { min-height: 0; padding-top: var(--nx-s-12); border-bottom: 1px solid var(--linha-clara-forte); }
+/* O tamanho fica no token do DS (large-title, igual ao painel); o que muda é o peso, a cor do tom e o fundo claro. */
+.pk-site[data-heroi="tipografico"] .pk-site-hero h1 { max-width: 18ch; font-weight: 600; letter-spacing: -0.04em; color: var(--tom-titulo); }
+.pk-site[data-heroi="tipografico"] .pk-site-local { color: var(--ardosia); }
+.pk-site[data-heroi="tipografico"] .pk-site-local svg { color: var(--acento-escuro); }
+.pk-site[data-heroi="tipografico"] .pk-site-hero .pk-site-cta { background: var(--acento-escuro); color: var(--luz); }
+.pk-site[data-heroi="tipografico"] .pk-site-hero .pk-site-cta:hover { background: var(--noite); }
+.pk-site[data-heroi="tipografico"] .pk-site-hero + .pk-site-sobre { margin-top: 0; }
+
+/* Ritmo alternado: a seção ganha faixa escura de ponta a ponta; o título vai para a cor clara do tom. */
+.pk-site-secao[data-faixa="escura"] {
+  position: relative;
+  isolation: isolate;
+  color: var(--luz);
+  --tom-titulo: var(--tom-claro);
+  --linha-clara-forte: var(--vidro-borda);
+  --ardosia: var(--nevoa);
+}
+.pk-site-secao[data-faixa="escura"]::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--noite); }
+.pk-site-secao[data-faixa="escura"] figcaption strong { color: var(--luz); }
+.pk-site-hero + .pk-site-secao[data-faixa="escura"], .pk-site-numeros + .pk-site-secao[data-faixa="escura"] { margin-top: var(--nx-s-6); }
+
+/* Direção visual do lead (Prancheta, `site.visual`). A página recebe 4 cores e 2 fontes como variáveis (--pk-v-*, do
+   dado conferido por `validarDirecaoVisual`: esquema fechado e contraste AA medido em texto/fundo, texto/apoio e
+   fundo/acento) e o layout em `data-visual`. Aqui os tokens do miolo passam a apontar para elas, então as regras acima
+   valem sem mudar: texto sobre fundo, título e botão no acento, faixa escura no texto. A faixa da Nexyo não muda. */
+.pk-site[data-visual] {
+  --luz: var(--pk-v-fundo);
+  --noite: var(--pk-v-texto);
+  --ardosia: var(--pk-v-texto);
+  --bruma: var(--pk-v-apoio);
+  --petroleo: var(--pk-v-acento);
+  --tom: var(--pk-v-acento);
+  --tom-titulo: var(--pk-v-acento);
+  --tom-claro: var(--pk-v-apoio);
+  --tom-suave: var(--pk-v-apoio);
+  --acento-escuro: var(--pk-v-acento);
+  --acento-claro: var(--pk-v-fundo);
+  /* Linhas e realces também saem das 4 cores (no fundo claro da Noite eram fixos; num fundo escuro sumiam ou brilhavam). */
+  --linha-clara-forte: color-mix(in oklab, var(--pk-v-texto) 14%, transparent);
+  --vidro-aresta-topo: color-mix(in oklab, var(--pk-v-fundo) 18%, transparent);
+  --vidro-borda: color-mix(in oklab, var(--pk-v-fundo) 18%, transparent);
+  background: var(--pk-v-fundo);
+  color: var(--pk-v-texto);
+  font-family: var(--pk-v-fonte-corpo);
+}
+.pk-site[data-visual] :is(h1, h2, .pk-site-marca, .pk-site-chamada) { font-family: var(--pk-v-fonte-titulo); }
+.pk-site[data-visual] .pk-site-secao[data-faixa="escura"] { --nevoa: var(--pk-v-apoio); }
+/* cartoes: os serviços viram cartões no apoio. */
+.pk-site[data-visual="cartoes"] .pk-site-servicos ul, .pk-site[data-visual="cartoes"] .pk-site-destaques ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--nx-s-3); border-top: 0; }
+.pk-site[data-visual="cartoes"] .pk-site-servicos li, .pk-site[data-visual="cartoes"] .pk-site-destaques li { padding: var(--nx-s-5); border: 1px solid var(--linha-clara-forte); border-radius: var(--raio-md); background: var(--pk-v-apoio); font-size: var(--nx-fs-title-3); }
+/* lista: herói curto e serviços em linhas discretas; o conteúdo sobe. */
+.pk-site[data-visual="lista"] .pk-site-hero-miolo { min-height: 0; padding-top: 72px; }
+.pk-site[data-visual="lista"] .pk-site-servicos li, .pk-site[data-visual="lista"] .pk-site-destaques li { padding: var(--nx-s-3) 0; font-size: var(--nx-fs-title-3); }
+/* editorial: sem painel, nome grande na cor do texto sobre o fundo, títulos com medida de revista. */
+.pk-site[data-visual="editorial"] .pk-site-hero { background: transparent; color: var(--pk-v-texto); border-bottom: 1px solid var(--linha-clara-forte); border-radius: 0; }
+.pk-site[data-visual="editorial"] .pk-site-hero::after { display: none; }
+.pk-site[data-visual="editorial"] .pk-site-hero .pk-site-cta { background: var(--pk-v-acento); color: var(--pk-v-fundo); }
+.pk-site[data-visual="editorial"] .pk-site-hero h1 { max-width: 18ch; letter-spacing: -0.04em; }
+.pk-site[data-visual="editorial"] .pk-site-secao h2 { color: var(--pk-v-texto); }
+/* hero-imagem: o herói ocupa a primeira dobra no acento (foto só quando o lead tiver uma observada; hoje não há). */
+.pk-site[data-visual="hero-imagem"] .pk-site-hero-miolo { min-height: min(86dvh, 760px); }
+
+/* Prova em números: uma linha discreta com as contagens do que foi observado (não é bloco de métrica). */
+.pk-site-numeros { max-width: 1280px; margin: 0 auto; padding: var(--nx-s-6) var(--nx-s-5); display: flex; flex-wrap: wrap; gap: var(--nx-s-2) var(--nx-s-6); font-size: var(--nx-fs-title-3); line-height: 1.35; color: var(--noite); }
+.pk-site-numeros span { display: inline-flex; align-items: center; gap: var(--nx-s-6); }
+.pk-site-numeros span + span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--acento-escuro); }
+
+/* Prova em destaque: o primeiro depoimento ocupa a linha e sobe de tamanho. */
+.pk-site[data-prova="destaque"] .pk-site-depoimentos li:first-child { grid-column: 1 / -1; }
+.pk-site[data-prova="destaque"] .pk-site-depoimentos li:first-child blockquote p { max-width: 28ch; font-size: var(--nx-fs-large-title); line-height: 1.15; letter-spacing: -0.025em; }
+
+/* Antes e depois: a falha observada (com a fonte) ao lado das seções que a proposta já tem. */
+.pk-site-antes-par { display: grid; gap: var(--nx-s-10); }
+.pk-site-antes-par > div { display: grid; gap: var(--nx-s-3); align-content: start; padding-top: var(--nx-s-5); border-top: 1px solid var(--linha-clara-forte); }
+.pk-site-antes h3 { margin: 0; font-size: var(--nx-fs-footnote); line-height: 20px; font-weight: 500; color: var(--ardosia); }
+.pk-site-antes-falha { font-size: var(--nx-fs-title-2); line-height: 1.3; font-weight: 500; }
+.pk-site-antes p { overflow-wrap: anywhere; }
+.pk-site-antes-fonte { font-size: var(--nx-fs-footnote); line-height: 20px; color: var(--ardosia); }
+.pk-site-antes-fonte a { display: inline-flex; align-items: center; min-height: 44px; }
+.pk-site-antes li { display: flex; align-items: flex-start; gap: var(--nx-s-2); padding: var(--nx-s-2) 0; font-size: var(--nx-fs-title-3); line-height: 1.35; }
+.pk-site-antes li svg { flex: none; margin-top: var(--nx-s-1); color: var(--acento-escuro); }
+.pk-site-secao[data-faixa="escura"] .pk-site-antes li svg, .pk-site-secao[data-faixa="escura"].pk-site-antes li svg { color: var(--acento-claro); }
+
+/* ═══ Movimento ══════════════════════════════════════════════════════════ */
+
+@keyframes pk-surgir { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes pk-erguer { from { opacity: 0; transform: translateY(24px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.pk-site) { scroll-behavior: smooth; }
+  /* Entrada "seções": cada bloco sobe ao entrar na tela, ligado à rolagem. Sem suporte, fica parado e visível. */
+  @supports (animation-timeline: view()) {
+    .pk-site[data-entrada="secoes"] .pk-site-secao > *, .pk-site[data-entrada="secoes"] .pk-site-numeros {
+      animation: pk-erguer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+  .pk-demo[data-entrada="secoes"] .pk-demo-contexto > * { animation: pk-erguer var(--nx-dur-entrada) var(--nx-ease-quint) both; }
+  .pk-demo[data-entrada="secoes"] .pk-demo-contexto > :nth-child(2) { animation-delay: 80ms; }
+  .pk-demo[data-entrada="secoes"] .pk-demo-contexto > :nth-child(n+3) { animation-delay: 160ms; }
+  .pk-demo[data-entrada="secoes"] .pk-demo-palco { animation: pk-surgir var(--nx-dur-entrada) var(--nx-ease-quint) 200ms both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-fala, .pk-site-hero-titulo > *, .pk-site-ficha li { animation: none; }
+  .pk-chip, .pk-botao, .pk-site-cta, .pk-site-cta svg, .pk-segmento button { transition: none; }
+  .pk-chip:active:not(:disabled), .pk-botao:active:not(:disabled), .pk-site-cta:active, .pk-site-cta:hover svg { transform: none; }
+}
+@media (prefers-contrast: more) {
+  .pk-chip, .pk-botao--quieto, .pk-trilho-marca { border-color: var(--osso); }
+  .pk-site-servicos ul, .pk-site-servicos li, .pk-site-destaques ul, .pk-site-destaques li, .pk-site-depoimentos figure { border-color: var(--noite); }
+}
+
+/* Contraste aumentado: o texto de apoio sobe para o texto principal, na demo (escura) e no site (claro). */
+@media (prefers-contrast: more) {
+  .pk { --nevoa: var(--osso); }
+  .pk-site { --ardosia: var(--noite); }
+}
+
+/* ═══ Peças do lead sem site: /p/<token>/presenca e /p/<token>/links ═══════
+   Não há visual padrão: a página só existe com a direção aprovada do lead. TODO seletor está sob `.pk-peca[data-visual]`
+   (nada vale sem a direção e nada vaza para o site proposto, que usa as mesmas classes `.pk-*`). Aqui fica só a estrutura
+   mínima; as cores, as fontes e o resto vêm das variáveis --pk-v-* da direção (veja o bloco seguinte). */
+
+.pk-peca[data-visual] { display: flex; flex-direction: column; min-height: 100dvh; }
+.pk-peca[data-visual] .pk-faixa { position: static; }
+.pk-peca[data-visual] .pk-peca-miolo { width: 100%; max-width: 760px; margin: 0 auto; padding: var(--nx-s-10) var(--nx-s-4) var(--nx-s-12); display: grid; gap: var(--nx-s-8); align-content: start; }
+.pk-peca[data-visual] .pk-peca-miolo--estreito { max-width: 480px; }
+.pk-peca[data-visual] .pk-peca-cab { display: grid; gap: var(--nx-s-3); }
+.pk-peca[data-visual] .pk-peca-cab h1 { font-size: var(--nx-fs-title-1); line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+.pk-peca[data-visual] .pk-peca-arroba { font-size: var(--nx-fs-subheadline); overflow-wrap: anywhere; }
+.pk-peca[data-visual] .pk-peca-sub { max-width: 52ch; font-size: var(--nx-fs-subheadline); }
+.pk-peca[data-visual] .pk-peca-nota { font-size: var(--nx-fs-footnote); line-height: 18px; }
+.pk-peca[data-visual] .pk-peca-rodape { padding: var(--nx-s-5) var(--nx-s-4); border-top: 1px solid var(--linha-clara); font-size: var(--nx-fs-footnote); text-align: center; }
+
+.pk-peca[data-visual] .pk-checklist { display: grid; border-top: 1px solid var(--linha-clara-forte); }
+.pk-peca[data-visual] .pk-check { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--nx-s-4); padding: var(--nx-s-5) 0; border-bottom: 1px solid var(--linha-clara-forte); }
+.pk-peca[data-visual] .pk-check-marca { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--raio-full); }
+.pk-peca[data-visual] .pk-check-texto { display: grid; gap: var(--nx-s-1); min-width: 0; }
+.pk-peca[data-visual] .pk-check-texto h2 { font-size: var(--nx-fs-headline); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.pk-peca[data-visual] .pk-check-estado { font-size: var(--nx-fs-subheadline); font-weight: 500; }
+.pk-peca[data-visual] .pk-bio-diz { display: grid; gap: var(--nx-s-3); }
+.pk-peca[data-visual] .pk-bio-diz h2 { font-size: var(--nx-fs-headline); font-weight: 600; color: var(--pk-v-acento); }
+.pk-peca[data-visual] .pk-bio-diz ul { display: grid; gap: var(--nx-s-3); margin: 0; padding: 0; list-style: none; }
+.pk-peca[data-visual] .pk-bio-diz li { padding-left: var(--nx-s-4); border-left: 2px solid var(--pk-v-acento); color: var(--pk-v-texto); font-size: var(--nx-fs-body); line-height: 1.45; text-wrap: pretty; }
+.pk-peca[data-visual] .pk-bio-diz-fonte { display: block; margin-top: var(--nx-s-1); color: var(--pk-v-texto); opacity: .72; font-size: var(--nx-fs-footnote); letter-spacing: .02em; }
+
+.pk-peca[data-visual] .pk-links-cab { justify-items: center; text-align: center; }
+.pk-peca[data-visual] .pk-links-avatar { display: grid; place-items: center; width: 72px; height: 72px; border-radius: var(--raio-full); font-size: var(--nx-fs-title-2); font-weight: 600; }
+.pk-peca[data-visual] .pk-links-cab h1 { font-size: var(--nx-fs-title-2); }
+.pk-peca[data-visual] .pk-links { display: grid; gap: var(--nx-s-3); }
+.pk-peca[data-visual] .pk-link-botao { display: flex; align-items: center; justify-content: space-between; gap: var(--nx-s-3); min-height: var(--nx-target); padding: var(--nx-s-3) var(--nx-s-5); border-radius: var(--raio-md); font-size: var(--nx-fs-body); font-weight: 500; text-decoration: none; }
+.pk-peca[data-visual] .pk-link-botao--inativo { cursor: default; }
+.pk-peca[data-visual] .pk-link-selo { flex: none; padding: 2px var(--nx-s-2); border-radius: var(--raio-full); font-size: var(--nx-fs-caption-1); line-height: 16px; box-shadow: inset 0 0 0 1px var(--linha-clara-forte); }
+
+@media (min-width: 768px) {
+  .pk-peca[data-visual] .pk-peca-miolo { padding: var(--nx-s-12) var(--nx-s-10) 96px; }
+  .pk-peca[data-visual] .pk-peca-cab h1 { font-size: var(--nx-fs-large-title); }
+}
+
+/* ═══ Direção por lead nas peças sem site ═════════════════════════════════
+   `data-visual` (layout), `data-botao` (estilo do botão) e as variáveis --pk-v-* vêm de `atributosDaDirecao` e do dado
+   conferido por `validarDirecaoSemSite`: contraste AA medido em texto/fundo, texto/apoio e fundo/acento (simétrico:
+   acento sobre fundo também passa). Por isso só se usa: texto sobre fundo ou apoio, acento sobre fundo, fundo sobre acento.
+   Nunca acento sobre apoio. Sem `data-visual`, nada daqui vale (e a página nem é servida: dá 404). */
+
+.pk-peca[data-visual] {
+  overflow-x: clip;
+  --linha-clara: color-mix(in srgb, var(--pk-v-texto) 16%, transparent);
+  --linha-clara-forte: color-mix(in srgb, var(--pk-v-texto) 30%, transparent);
+  background: var(--pk-v-fundo);
+  color: var(--pk-v-texto);
+  font-family: var(--pk-v-fonte-corpo);
+}
+.pk-peca[data-visual] :is(h1, h2, .pk-links-avatar) { font-family: var(--pk-v-fonte-titulo); }
+.pk-peca[data-visual] :is(.pk-peca-arroba, .pk-peca-sub, .pk-peca-nota, .pk-peca-rodape) { color: var(--pk-v-texto); }
+.pk-peca[data-visual] .pk-peca-cab h1, .pk-peca[data-visual] .pk-check-estado { color: var(--pk-v-acento); }
+.pk-peca[data-visual] .pk-check[data-tem="nao"] .pk-check-estado { color: var(--pk-v-texto); }
+.pk-peca[data-visual] .pk-peca-apresentacao { max-width: 40ch; font-size: var(--nx-fs-title-3); line-height: 1.35; font-weight: 500; text-wrap: pretty; }
+
+/* O estilo do botão (página de links): cheio, contorno ou pílula. O inativo é sempre vazado, com o selo. */
+.pk-peca[data-botao] a.pk-link-botao { background: var(--pk-v-acento); color: var(--pk-v-fundo); border-radius: var(--raio-md); box-shadow: none; }
+.pk-peca[data-botao] a.pk-link-botao:hover { background: var(--pk-v-texto); }
+.pk-peca[data-botao="contorno"] a.pk-link-botao { background: transparent; color: var(--pk-v-texto); box-shadow: inset 0 0 0 2px var(--pk-v-acento); }
+.pk-peca[data-botao="contorno"] a.pk-link-botao:hover { background: var(--pk-v-acento); color: var(--pk-v-fundo); }
+.pk-peca[data-botao="pilula"] .pk-link-botao { border-radius: var(--raio-full); padding-inline: var(--nx-s-6); }
+.pk-peca[data-botao] .pk-link-botao--inativo { background: transparent; color: var(--pk-v-texto); box-shadow: inset 0 0 0 1px var(--linha-clara-forte); }
+.pk-peca[data-botao] .pk-link-selo { color: var(--pk-v-texto); }
+.pk-peca[data-visual] .pk-links-avatar { background: var(--pk-v-acento); color: var(--pk-v-fundo); }
+.pk-peca[data-visual] .pk-check-marca { background: var(--pk-v-acento); color: var(--pk-v-fundo); }
+.pk-peca[data-visual] .pk-check[data-tem="nao"] .pk-check-marca, .pk-peca[data-visual] .pk-check[data-item="seguidores"] .pk-check-marca { background: transparent; color: var(--pk-v-texto); box-shadow: inset 0 0 0 1px var(--linha-clara-forte); }
+
+/* lista: linhas discretas, título contido, marca pequena. */
+.pk-peca[data-visual="lista"] .pk-peca-miolo { max-width: 680px; gap: var(--nx-s-6); }
+.pk-peca[data-visual="lista"] .pk-check { grid-template-columns: 28px minmax(0, 1fr); gap: var(--nx-s-3); padding: var(--nx-s-4) 0; }
+.pk-peca[data-visual="lista"] .pk-check-marca { width: 28px; height: 28px; border-radius: var(--raio-xs); }
+.pk-peca[data-visual="lista"] .pk-check-marca svg { width: 16px; height: 16px; }
+.pk-peca[data-visual="lista"] .pk-peca-cab h1 { font-size: var(--nx-fs-title-2); }
+
+/* cartoes: cada item vira um cartão no apoio; na página de links, o miolo inteiro é um cartão. */
+.pk-peca[data-visual="cartoes"] .pk-checklist { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--nx-s-3); border-top: 0; }
+.pk-peca[data-visual="cartoes"] .pk-check { padding: var(--nx-s-5); border: 0; border-radius: var(--raio-lg); background: var(--pk-v-apoio); grid-template-columns: 1fr; gap: var(--nx-s-3); align-content: start; }
+.pk-peca[data-visual="cartoes"] .pk-check-estado { color: var(--pk-v-texto); font-weight: 600; }
+.pk-peca[data-visual="cartoes"] .pk-peca-cab h1 { font-weight: 700; }
+.pk-peca[data-visual="cartoes"] .pk-peca-miolo--estreito { max-width: 440px; margin-top: var(--nx-s-8); margin-bottom: var(--nx-s-8); padding: var(--nx-s-8) var(--nx-s-5); border-radius: var(--raio-xl); background: var(--pk-v-apoio); flex: 0 1 auto; }
+.pk-peca[data-visual="cartoes"] .pk-peca-miolo--estreito .pk-peca-cab h1 { color: var(--pk-v-texto); }
+.pk-peca[data-visual="cartoes"] .pk-peca-miolo--estreito .pk-link-botao--inativo { background: var(--pk-v-fundo); }
+
+/* editorial: título grande à esquerda, itens numerados sem marca redonda, duas colunas no desktop. */
+.pk-peca[data-visual="editorial"] .pk-peca-cab h1 { font-size: max(var(--nx-fs-large-title), min(3.6vw, 3rem)); line-height: 1; letter-spacing: -0.045em; font-weight: 500; }
+.pk-peca[data-visual="editorial"] .pk-checklist { counter-reset: item; border-top: 2px solid var(--pk-v-texto); }
+.pk-peca[data-visual="editorial"] .pk-check { counter-increment: item; grid-template-columns: 44px minmax(0, 1fr); }
+.pk-peca[data-visual="editorial"] .pk-check-marca { display: block; width: auto; height: auto; background: transparent; box-shadow: none; color: var(--pk-v-acento); font-family: var(--pk-v-fonte-titulo); font-size: var(--nx-fs-title-3); line-height: 1.2; }
+.pk-peca[data-visual="editorial"] .pk-check-marca::before { content: counter(item, decimal-leading-zero); }
+.pk-peca[data-visual="editorial"] .pk-check-marca svg { display: none; }
+.pk-peca[data-visual="editorial"] .pk-check[data-tem="nao"] .pk-check-marca, .pk-peca[data-visual="editorial"] .pk-check[data-item="seguidores"] .pk-check-marca { background: transparent; box-shadow: none; color: var(--pk-v-texto); }
+.pk-peca[data-visual="editorial"] .pk-check-texto h2 { font-size: var(--nx-fs-title-3); font-weight: 500; }
+.pk-peca[data-visual="editorial"] .pk-links-cab { justify-items: start; text-align: left; }
+.pk-peca[data-visual="editorial"] .pk-links-avatar { width: 56px; height: 6px; background: var(--pk-v-acento); border-radius: 0; overflow: hidden; color: transparent; }
+.pk-peca[data-visual="editorial"] .pk-links-cab h1 { font-size: var(--nx-fs-title-1); letter-spacing: -0.03em; }
+.pk-peca[data-visual="editorial"] a.pk-link-botao, .pk-peca[data-visual="editorial"] .pk-link-botao--inativo { border-radius: 0; }
+
+/* hero-imagem: faixa cheia no acento no topo (sem foto: o perfil não tem imagem lida), título claro sobre ela. */
+.pk-peca[data-visual="hero-imagem"] .pk-peca-miolo { padding-top: 0; }
+.pk-peca[data-visual="hero-imagem"] .pk-peca-cab { position: relative; isolation: isolate; padding: var(--nx-s-12) 0 var(--nx-s-8); color: var(--pk-v-fundo); }
+.pk-peca[data-visual="hero-imagem"] .pk-peca-cab::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--pk-v-acento); }
+.pk-peca[data-visual="hero-imagem"] .pk-peca-cab :is(h1, p) { color: var(--pk-v-fundo); }
+.pk-peca[data-visual="hero-imagem"] .pk-check-estado { color: var(--pk-v-texto); }
+.pk-peca[data-visual="hero-imagem"] .pk-links-avatar { background: var(--pk-v-fundo); color: var(--pk-v-acento); }
+
+@media (min-width: 768px) {
+  .pk-peca[data-visual="hero-imagem"] .pk-peca-cab { padding: 96px 0 var(--nx-s-12); }
+}
+@media (min-width: 960px) {
+  .pk-peca[data-visual="editorial"] .pk-peca-miolo:not(.pk-peca-miolo--estreito) { max-width: 1120px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 72px; row-gap: var(--nx-s-6); }
+  .pk-peca[data-visual="editorial"] .pk-peca-miolo:not(.pk-peca-miolo--estreito) .pk-peca-cab { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: var(--nx-s-10); align-self: start; }
+  .pk-peca[data-visual="editorial"] .pk-peca-miolo:not(.pk-peca-miolo--estreito) .pk-checklist { grid-column: 2; }
+  .pk-peca[data-visual="editorial"] .pk-peca-miolo:not(.pk-peca-miolo--estreito) :is(.pk-peca-nota, .pk-bio-diz) { grid-column: 2; }
+  .pk-peca[data-visual="cartoes"] .pk-peca-miolo:not(.pk-peca-miolo--estreito) { max-width: 1040px; }
+  /* 5 cartões sem órfão: 3 na primeira linha e 2 mais largos na segunda. */
+  .pk-peca[data-visual="cartoes"] .pk-checklist { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pk-peca[data-visual="cartoes"] .pk-check { grid-column: span 2; }
+  .pk-peca[data-visual="cartoes"] .pk-check:nth-child(n+4) { grid-column: span 3; }
+}
+
+/* ═══ Herói com composição e demo com o depois real (dono, 25/11) ═════════ */
+/* O herói nunca é bloco de cor vazio: sem foto do lead, a composição tipográfica do que ele faz (serviços do material)
+   ou o monograma do nome, com o nome e a cidade. Com ela, o herói perde o min-height que gerava o vazio (124 a 373 px). */
+.pk-site .pk-site-hero-miolo:has(.pk-site-hero-composicao) { min-height: 0; }
+.pk-site-hero-composicao { width: 100%; min-width: 0; display: grid; gap: var(--nx-s-5); padding-top: var(--nx-s-6); border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.pk-site-hero-oficio { display: grid; gap: var(--nx-s-2); }
+.pk-site-hero-oficio li { font-size: var(--nx-fs-title-1); line-height: 1.12; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; overflow-wrap: break-word; }
+.pk-site-hero-oficio li + li { padding-top: var(--nx-s-2); border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.pk-site-hero-monograma { font-size: var(--nx-fs-large-title); line-height: 1; letter-spacing: -0.04em; font-weight: 600; }
+.pk-site-hero-assinatura { display: flex; flex-wrap: wrap; gap: var(--nx-s-1) var(--nx-s-4); font-size: var(--nx-fs-subheadline); line-height: 20px; opacity: .86; }
+.pk-site-hero-assinatura strong { font-weight: 600; }
+.pk-site[data-visual] :is(.pk-site-hero-oficio li, .pk-site-hero-monograma) { font-family: var(--pk-v-fonte-titulo); }
+@media (min-width: 900px) {
+  .pk-site .pk-site-hero-miolo:has(.pk-site-hero-composicao) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--nx-s-12); padding-top: 96px; }
+  .pk-site-hero-composicao { padding-top: 0; padding-left: var(--nx-s-8); border-top: 0; border-left: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+}
+
+/* Antes e depois fixos: um sobre o outro no celular; no computador o palco desce para a largura toda e os dois ficam lado a lado. */
+.pk-antes-depois { display: grid; gap: var(--nx-s-4); }
+.pk-antes-depois .pk-lado { display: grid; gap: var(--nx-s-4); align-content: start; padding: var(--nx-s-6); border: 1px solid var(--vidro-borda); }
+.pk-lado-rotulo { font-size: var(--nx-fs-footnote) !important; line-height: 20px !important; letter-spacing: .04em !important; text-transform: uppercase; color: var(--nevoa) !important; }
+.pk-lado-falha { font-size: var(--nx-fs-title-2); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; color: var(--osso); overflow-wrap: anywhere; }
+.pk-previa { display: grid; gap: var(--nx-s-3); padding: var(--nx-s-5); border-radius: var(--raio-lg); border: 1px solid color-mix(in srgb, currentColor 16%, transparent); box-shadow: 0 1px 2px color-mix(in srgb, currentColor 10%, transparent); background: var(--pk-v-fundo, var(--osso)); color: var(--pk-v-texto, var(--abismo)); }
+.pk-previa-marca { font-size: var(--nx-fs-footnote); line-height: 18px; font-weight: 600; letter-spacing: .02em; padding-bottom: var(--nx-s-2); border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.pk-previa-chamada { font-family: var(--pk-v-fonte-titulo, inherit); font-size: var(--nx-fs-title-2); line-height: 1.15; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; }
+.pk-previa-local { display: inline-flex; align-items: center; gap: var(--nx-s-1); font-size: var(--nx-fs-footnote); line-height: 18px; opacity: .8; }
+.pk-previa-servicos { display: grid; gap: var(--nx-s-1); font-size: var(--nx-fs-subheadline); line-height: 1.4; }
+.pk-previa-servicos li::before { content: "· "; color: var(--pk-v-acento, var(--pk-acento)); font-weight: 700; }
+.pk-previa-cta { justify-self: start; padding: var(--nx-s-2) var(--nx-s-4); border-radius: var(--raio-full); background: var(--pk-v-acento, var(--pk-acento)); color: var(--pk-v-fundo, var(--luz)); font-size: var(--nx-fs-footnote); line-height: 18px; font-weight: 600; }
+.pk-antes-depois .pk-botao { justify-self: start; }
+@media (min-width: 900px) {
+  .pk-demo[data-demo="site_antes_depois"] .pk-demo-corpo { grid-template-columns: minmax(0, 1fr); gap: var(--nx-s-10); }
+  .pk-demo[data-demo="site_antes_depois"] .pk-demo-contexto { position: static; }
+  .pk-antes-depois { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nx-s-6); align-items: stretch; }
+}
+/* O documento avulso (revisão e prints) não carrega o globals.css: a caixa e a margem do body ficam iguais às da página pública. */
+html:has(.pk) body { margin: 0; }
+.pk, .pk *, .pk *::before, .pk *::after { box-sizing: border-box; }

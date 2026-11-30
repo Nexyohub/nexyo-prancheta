@@ -1,0 +1,602 @@
+{
+  "total": 8511,
+  "dominiosUnicos": 8162,
+  "porFonte": {
+    "framer": 8073,
+    "dark": 247,
+    "designeer": 191
+  },
+  "porCategoria": {
+    "business": 734,
+    "portfolio-design": 675,
+    "ai": 560,
+    "agency": 550,
+    "saas": 497,
+    "finance": 418,
+    "marketing": 401,
+    "branding": 391,
+    "sem-categoria": 378,
+    "hospitality": 334,
+    "consulting": 327,
+    "ecommerce": 300,
+    "education": 268,
+    "portfolio": 245,
+    "medical": 205,
+    "web": 205,
+    "software": 194,
+    "organizations": 180,
+    "real-estate": 177,
+    "architecture": 166,
+    "apps": 153,
+    "wellness": 151,
+    "fitness": 135,
+    "health": 119,
+    "publishing": 107,
+    "nonprofits": 106,
+    "art": 98,
+    "food": 88,
+    "film": 77,
+    "legal": 62,
+    "places": 60,
+    "fashion": 50,
+    "personal": 49,
+    "beauty": 26,
+    "hardware": 12,
+    "web3": 7,
+    "culture": 6
+  },
+  "porNicho": {
+    "servicos": 3568,
+    "tech": 1634,
+    "creators": 1214,
+    "clinicas": 636,
+    "turismo": 394,
+    "comercio": 359,
+    "imoveis": 186,
+    "arquitetura": 166,
+    "outros": 127,
+    "alimentacao": 88,
+    "produtoras": 77,
+    "advocacia": 62
+  },
+  "porEstilo": {
+    "corporate": 3108,
+    "bold": 1199,
+    "minimal": 1074,
+    "immersive": 729,
+    "elegant": 625,
+    "calm": 608,
+    "playful": 550,
+    "futuristic": 522,
+    "editorial": 501,
+    "retro": 135
+  },
+  "varridos": 7605,
+  "comErro": 368,
+  "porErro": {
+    "redirect-externo": 157,
+    "http-404": 98,
+    "robots-indisponivel": 90,
+    "http-403": 13,
+    "robots": 4,
+    "http-429": 2,
+    "http-402": 1,
+    "http-410": 1,
+    "http-503": 1,
+    "timeout": 1
+  },
+  "porPlataforma": {
+    "framer": {
+      "n": 7239,
+      "pct": 95.2
+    },
+    "outros": {
+      "n": 215,
+      "pct": 2.8
+    },
+    "next": {
+      "n": 99,
+      "pct": 1.3
+    },
+    "webflow": {
+      "n": 35,
+      "pct": 0.5
+    },
+    "wordpress": {
+      "n": 14,
+      "pct": 0.2
+    },
+    "shopify": {
+      "n": 3,
+      "pct": 0
+    }
+  },
+  "porLib": {
+    "lenis": {
+      "n": 2047,
+      "pct": 26.9
+    },
+    "lottie": {
+      "n": 206,
+      "pct": 2.7
+    },
+    "scrolltrigger": {
+      "n": 133,
+      "pct": 1.7
+    },
+    "gsap": {
+      "n": 118,
+      "pct": 1.6
+    },
+    "rive": {
+      "n": 55,
+      "pct": 0.7
+    },
+    "three": {
+      "n": 36,
+      "pct": 0.5
+    },
+    "spline": {
+      "n": 35,
+      "pct": 0.5
+    },
+    "unicorn-studio": {
+      "n": 32,
+      "pct": 0.4
+    },
+    "swiper": {
+      "n": 28,
+      "pct": 0.4
+    },
+    "barba": {
+      "n": 8,
+      "pct": 0.1
+    },
+    "framer-motion": {
+      "n": 7,
+      "pct": 0.1
+    },
+    "shadergradient": {
+      "n": 7,
+      "pct": 0.1
+    },
+    "locomotive": {
+      "n": 6,
+      "pct": 0.1
+    }
+  },
+  "porMovimento": {
+    "entrada-ao-aparecer": {
+      "n": 4884,
+      "pct": 64.2
+    },
+    "sticky-scroll": {
+      "n": 3720,
+      "pct": 48.9
+    },
+    "marquee/ticker": {
+      "n": 2657,
+      "pct": 34.9
+    },
+    "scroll-suave": {
+      "n": 2309,
+      "pct": 30.4
+    },
+    "webgl-canvas": {
+      "n": 1124,
+      "pct": 14.8
+    },
+    "keyframes-css": {
+      "n": 1043,
+      "pct": 13.7
+    },
+    "hover-3d": {
+      "n": 658,
+      "pct": 8.7
+    },
+    "video-de-fundo": {
+      "n": 418,
+      "pct": 5.5
+    },
+    "transicao-de-pagina": {
+      "n": 196,
+      "pct": 2.6
+    },
+    "parallax": {
+      "n": 179,
+      "pct": 2.4
+    },
+    "cursor-custom": {
+      "n": 139,
+      "pct": 1.8
+    },
+    "texto-dividido": {
+      "n": 49,
+      "pct": 0.6
+    },
+    "scroll-timeline-css": {
+      "n": 25,
+      "pct": 0.3
+    }
+  },
+  "porFeature": {
+    "faq": {
+      "n": 2545,
+      "pct": 33.5
+    },
+    "depoimento": {
+      "n": 2438,
+      "pct": 32.1
+    },
+    "formulario": {
+      "n": 2277,
+      "pct": 29.9
+    },
+    "blog/cms": {
+      "n": 2049,
+      "pct": 26.9
+    },
+    "preco": {
+      "n": 1777,
+      "pct": 23.4
+    },
+    "agendamento": {
+      "n": 1467,
+      "pct": 19.3
+    },
+    "modo-escuro": {
+      "n": 1460,
+      "pct": 19.2
+    },
+    "carrossel": {
+      "n": 1227,
+      "pct": 16.1
+    },
+    "i18n": {
+      "n": 1119,
+      "pct": 14.7
+    },
+    "logo-wall": {
+      "n": 1052,
+      "pct": 13.8
+    },
+    "mapa": {
+      "n": 609,
+      "pct": 8
+    },
+    "loja": {
+      "n": 131,
+      "pct": 1.7
+    }
+  },
+  "amostraVisual": 599,
+  "porConceito": {
+    "minimal-suico": 261,
+    "produto-ui": 180,
+    "editorial": 127,
+    "tipografia-gigante": 123,
+    "foto-cheia": 113,
+    "luxo-escuro": 81,
+    "grade-modular": 80,
+    "3d-objeto": 79,
+    "tech-neon": 72,
+    "gradiente-malha": 61,
+    "brutalista": 60,
+    "colagem": 50,
+    "retro": 41,
+    "glass": 40,
+    "video-hero": 36,
+    "ilustracao": 33,
+    "bento": 25,
+    "organico": 22
+  },
+  "exemplos": {
+    "movimento": {
+      "entrada-ao-aparecer": [
+        "framer.university",
+        "eleveight.supply",
+        "blitzit.app",
+        "framercursor.com",
+        "pionect.com"
+      ],
+      "marquee/ticker": [
+        "blitzit.app",
+        "kitro.ch",
+        "mek.gallery",
+        "twingate.com",
+        "framer.com"
+      ],
+      "sticky-scroll": [
+        "blitzit.app",
+        "pionect.com",
+        "kitro.ch",
+        "mek.gallery",
+        "contralabs.com"
+      ],
+      "video-de-fundo": [
+        "framer.university",
+        "cuewake.app",
+        "costapalmas.com",
+        "moritzlegal.com",
+        "enricapalma.com"
+      ],
+      "cursor-custom": [
+        "zaventemateliers.com",
+        "bildmarke.tv",
+        "marketingplatforma.ba",
+        "komandin.com",
+        "osmo.supply"
+      ],
+      "webgl-canvas": [
+        "eleveight.supply",
+        "edgegenconsultancy.com",
+        "madebyeightsix.com",
+        "inaristudio.co",
+        "lddlm.com"
+      ],
+      "keyframes-css": [
+        "contralabs.com",
+        "framer.com",
+        "edgegenconsultancy.com",
+        "yugeisha.com",
+        "secondstargames.co.uk"
+      ],
+      "scroll-suave": [
+        "pionect.com",
+        "twingate.com",
+        "contralabs.com",
+        "zaventemateliers.com",
+        "yugeisha.com"
+      ],
+      "hover-3d": [
+        "contralabs.com",
+        "madebyeightsix.com",
+        "yugeisha.com",
+        "secondstargames.co.uk",
+        "splot-gabinet.pl"
+      ],
+      "scroll-timeline-css": [
+        "kestrel.gua.studio",
+        "loops.so",
+        "byfugu.com",
+        "ezops.cloud",
+        "shukrdesign.com"
+      ],
+      "parallax": [
+        "yugeisha.com",
+        "prajnahealing.com",
+        "lyssaigon.com",
+        "chandrarang.com",
+        "iordantetiana.com"
+      ],
+      "transicao-de-pagina": [
+        "theprincehouses.com",
+        "secondstargames.co.uk",
+        "epicrafting.ro",
+        "elimentary.com",
+        "theateramsterdam.nl"
+      ],
+      "texto-dividido": [
+        "framer.com",
+        "corabperformance.com.br",
+        "fey.com",
+        "oxiinstruments.com",
+        "ithacaprotocol.io"
+      ]
+    },
+    "conceito": {
+      "minimal-suico": [
+        "luyuhang.net",
+        "divyanshh.tech",
+        "floguo.com",
+        "davidumoru.me",
+        "danilowoz.com"
+      ],
+      "editorial": [
+        "luyuhang.net",
+        "designandsignal.com",
+        "floguo.com",
+        "davidumoru.me",
+        "danilowoz.com"
+      ],
+      "luxo-escuro": [
+        "designandsignal.com",
+        "zaraokafor.framer.website",
+        "unlimited.studio",
+        "amanshakya.in",
+        "swamii.me"
+      ],
+      "produto-ui": [
+        "srbh.site",
+        "vanshnagar.com",
+        "soyakil.fr",
+        "heyiam.dk",
+        "prasanjitdey.com"
+      ],
+      "bento": [
+        "srbh.site",
+        "ashishgogula.in",
+        "manixh.dev",
+        "siddz.com",
+        "ana.sh"
+      ],
+      "foto-cheia": [
+        "zaraokafor.framer.website",
+        "cv.rocorgi.wang",
+        "soyakil.fr",
+        "juandinella.com",
+        "utkarshpandey.in"
+      ],
+      "tipografia-gigante": [
+        "zaraokafor.framer.website",
+        "syedsubhan.in",
+        "heyiam.dk",
+        "krutikraut.com",
+        "devvsam.com"
+      ],
+      "tech-neon": [
+        "naved.xyz",
+        "nomanqureshi.dev",
+        "heygautam.com",
+        "unlimited.studio",
+        "henryheffernan.com"
+      ],
+      "grade-modular": [
+        "vanshnagar.com",
+        "aaali.xyz",
+        "amanshakya.in",
+        "imdaryl.com",
+        "vjy.me"
+      ],
+      "ilustracao": [
+        "cv.rocorgi.wang",
+        "janina.works",
+        "bimanshu.com",
+        "lynnandtonic.com",
+        "old.alcohollick.com"
+      ],
+      "colagem": [
+        "grizz.fyi",
+        "soyakil.fr",
+        "heyiam.dk",
+        "aaali.xyz",
+        "mek.gallery"
+      ],
+      "retro": [
+        "bikashh.in",
+        "juandinella.com",
+        "lynnandtonic.com",
+        "henryheffernan.com",
+        "mek.gallery"
+      ],
+      "glass": [
+        "janina.works",
+        "sorenblank.com",
+        "lelezhang.design",
+        "kate.fm",
+        "gopidge.com"
+      ],
+      "organico": [
+        "janina.works",
+        "palakonweb.in",
+        "kate.fm",
+        "farayan.me",
+        "shwn.design"
+      ],
+      "3d-objeto": [
+        "unlimited.studio",
+        "website.docnil.com",
+        "gunnargray.com",
+        "jonatanrobin.com",
+        "wojtek.im"
+      ],
+      "gradiente-malha": [
+        "krutikraut.com",
+        "iamnoman.com",
+        "lelezhang.design",
+        "devchauhan.in",
+        "liumichelle.com"
+      ],
+      "brutalista": [
+        "shadcn.com",
+        "evilrabbit.com",
+        "glenn.me",
+        "lohit2k04.vercel.app",
+        "jacksonbarnes.net"
+      ],
+      "video-hero": [
+        "nextgennow.canopyplanet.org",
+        "timetorefokus.com",
+        "procreate.com",
+        "subdivision.work",
+        "mubien.com"
+      ]
+    },
+    "nicho": {
+      "comercio": [
+        "eleveight.supply",
+        "lddlm.com",
+        "alicechosovich.com",
+        "minimale.es",
+        "iwonagansiniec.pl"
+      ],
+      "servicos": [
+        "framer.university",
+        "pionect.com",
+        "amrsandouka.com",
+        "heyjoestudio.com",
+        "lennard-zerbe.de"
+      ],
+      "tech": [
+        "blitzit.app",
+        "framercursor.com",
+        "v7labs.com",
+        "kitro.ch",
+        "twingate.com"
+      ],
+      "creators": [
+        "mek.gallery",
+        "pixelwrld.co",
+        "offgrid.inc",
+        "contralabs.com",
+        "yugeisha.com"
+      ],
+      "clinicas": [
+        "splot-gabinet.pl",
+        "joannaskrok.pl",
+        "htherapie.ca",
+        "prajnahealing.com",
+        "teenfndacademy.com"
+      ],
+      "turismo": [
+        "jerseyshoreremediation.com",
+        "zaventemateliers.com",
+        "robertssurveyors.com",
+        "theprincehouses.com",
+        "chatthistory.com"
+      ],
+      "imoveis": [
+        "chandrarang.com",
+        "putatangateway.com",
+        "discovercanaan.com",
+        "novospace.co.uk",
+        "tampabaystaysfl.com"
+      ],
+      "arquitetura": [
+        "studioarvia.com",
+        "hglandscapes.co.uk",
+        "stevewilliamslandscapes.com",
+        "103-studio.com",
+        "sterlinglegacyhomes.com"
+      ],
+      "produtoras": [
+        "docontent.co",
+        "bildmarke.tv",
+        "chasingutopiafilm.org",
+        "mgntc.tv",
+        "raftcontent.com"
+      ],
+      "advocacia": [
+        "aslegal.ae",
+        "ingram.legal",
+        "kanzleikoschel.de",
+        "moritzlegal.com",
+        "jezabel-lefevre.fr"
+      ],
+      "alimentacao": [
+        "lyssaigon.com",
+        "velawater.tosinpeter.dev",
+        "twogoodbowls.com",
+        "teriyaki-shack.com",
+        "bar-karakter.nl"
+      ],
+      "outros": [
+        "st33p.com",
+        "oval.earth",
+        "angellist.com",
+        "099.supply",
+        "festina.vc"
+      ]
+    }
+  }
+}

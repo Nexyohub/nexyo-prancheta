@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Modelo: troque __RAIZ__, __PATH__, __CLAUDE__ e __HOME__ por caminhos absolutos (ver agentes/INSTALAR.md). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>br.com.nexyohub.aprendizado</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>__RAIZ__/agentes/aprendizado/ciclo.sh</string></array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>__PATH__</string><key>HUB_CLAUDE_BIN</key><string>__CLAUDE__</string></dict>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>RunAtLoad</key><false/>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/nexyo-aprendizado.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/nexyo-aprendizado.log</string>
+</dict>
+</plist>

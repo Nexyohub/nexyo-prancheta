@@ -1,0 +1,13 @@
+{
+  "name": "nexyo-agentes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "aprendizado": "node aprendizado/ciclo.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.126.0",
+    "playwright-core": "^1.48.2"
+  }
+}

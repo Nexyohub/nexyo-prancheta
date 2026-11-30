@@ -1,0 +1,12 @@
+/* Tokens da direção da Prancheta (29/11), amostrados da referência do dono. Iguais nos dois painéis. */
+:root {
+  color-scheme: dark;
+  --bg: #100f16; --faixa: #15111c; --cartao: #1d1c23; --cartao-2: #26242e;
+  --borda: #34313f; --linha: #2b2934; --trilho: #3c3545;
+  --roxo: #ae78f1; --lilas: #c4a1f7; --icone-fundo: #362b45; --ativo: #291c35;
+  --texto: #f4f3f7; --texto-2: #b9b6c6; --texto-3: #9a97a8;
+  --ok: #5fd08a; --atencao: #f0b44c; --problema: #ff7b72; --neutro: #a9a6b8;
+  --s1: #b57bee; --s2: #35a883; --s3: #6d8ce8;
+  --r-cartao: 12px; --r-interno: 8px; --r-selo: 999px;
+  --sombra: 0 1px 2px rgb(0 0 0 / .35), 0 8px 24px rgb(0 0 0 / .22);
+}

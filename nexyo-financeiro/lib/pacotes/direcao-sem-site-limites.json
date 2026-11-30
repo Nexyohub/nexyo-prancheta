@@ -1,0 +1,459 @@
+{
+  "$doc": "Limites da direção por lead SEM SITE (Prancheta, daemon). A IA só escolhe entre estas listas; fora delas a direção é descartada e a página usa o visual de hoje. Lido por direcao-sem-site.ts (daemon), validar-direcao-sem-site.rota.ts (Worker) e pelas páginas /presenca e /links. Rótulos NEUTROS e iguais em todo segmento (25/11): rótulo por segmento presumia o que o lead faz ('Áreas de atuação', 'Veja as mentorias') e a revisora de fidelidade reprovava; o segmento vem da busca e pode estar errado. As chaves de segmento ficam pelo teste do SEGMENTO_LABEL. O 'nome' do segmento é o mesmo de SEGMENTO_LABEL (um teste confere). Tons: o visual.tom também é de lista fechada (nunca texto livre): ele não vai à página, mas sobe ao prompt da revisora e ao banco.",
+  "versao": 1,
+  "itensDaPresenca": [
+    "site",
+    "link_na_bio",
+    "whatsapp",
+    "email",
+    "seguidores"
+  ],
+  "botoesDeLinks": [
+    "instagram",
+    "contato",
+    "servicos"
+  ],
+  "estilosDeBotao": [
+    "cheio",
+    "contorno",
+    "pilula"
+  ],
+  "apresentacaoMin": 20,
+  "apresentacaoMax": 160,
+  "explicacaoMax": 180,
+  "citacoesMax": 4,
+  "riquezaOutrasFrases": 3,
+  "riquezaCaracteres": 200,
+  "tons": [
+    "acolhedor",
+    "artesanal",
+    "autoral",
+    "caseiro",
+    "clínico",
+    "descontraído",
+    "direto",
+    "elegante",
+    "energético",
+    "institucional",
+    "jovem",
+    "noturno",
+    "sereno",
+    "sofisticado",
+    "técnico"
+  ],
+  "segmentos": {
+    "padrao": {
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "creators": {
+      "nome": "Creators / mentores",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "produtoras": {
+      "nome": "Produtoras / agências",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "advocacia": {
+      "nome": "Advocacia",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "clinicas": {
+      "nome": "Clínicas",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "construtoras": {
+      "nome": "Construtoras",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "arquitetura": {
+      "nome": "Arquitetura",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "imoveis": {
+      "nome": "Imóveis",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "locais": {
+      "nome": "Turismo / locais",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "servicos": {
+      "nome": "Serviços com agenda",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "comercio": {
+      "nome": "Comércio e varejo",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "alimentacao": {
+      "nome": "Alimentação",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "industria": {
+      "nome": "Indústria e construção",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "infoprodutor": {
+      "nome": "Infoprodutores",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "nutricao": {
+      "nome": "Nutrição",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "criacao_conteudo": {
+      "nome": "Criação de conteúdo",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "psicologia": {
+      "nome": "Psicologia",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    },
+    "odontologia": {
+      "nome": "Odontologia",
+      "tituloPresenca": [
+        "Diagnóstico da presença no Instagram",
+        "Como o perfil se apresenta hoje",
+        "A presença do perfil, item a item"
+      ],
+      "botaoInstagram": [
+        "Ver no Instagram",
+        "Seguir no Instagram",
+        "Abrir o perfil"
+      ],
+      "botaoContato": [
+        "Enviar mensagem",
+        "Entre em contato",
+        "Mande uma mensagem"
+      ],
+      "botaoServicos": [
+        "Saiba mais",
+        "Conheça o trabalho",
+        "Veja mais"
+      ]
+    }
+  }
+}

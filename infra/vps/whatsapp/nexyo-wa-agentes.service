@@ -1,0 +1,70 @@
+# /etc/systemd/system/nexyo-wa-agentes.service — daemon do Claude do Hub (Helena/revisora), hoje br.com.nexyohub.agentes
+# no Mac. Só ARQUIVO (W1). Roda `claude -p` na ASSINATURA: o login é do dono (`claude` logado como nexyo-agentes, em
+# /var/lib/nexyo-agentes/.claude). NUNCA cobrança por API: o portao.sh recusa se ANTHROPIC_API_KEY existir no ambiente.
+# Enquanto não houver login na VPS, o daemon FICA NO MAC (item aberto ao dono).
+# Exclusão mútua: ConditionPathExists (só depois de desligar o launchd do Mac) + flock -n.
+[Unit]
+Description=Nexyo Hub: daemon dos agentes (claude -p na assinatura)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/nexyo-wa/liberado/agentes
+ConditionPathExists=/var/lib/nexyo-agentes/.claude
+StartLimitIntervalSec=600
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=nexyo-agentes
+Group=nexyo-agentes
+WorkingDirectory=/opt/nexyo-agentes/app/agentes
+# Só os NOMES necessários (RODADA-VPS.md 1.1), root:root 0600, fora do git, com a chave do Supabase JÁ TROCADA.
+# PRANCHETA_PARALELO vem do plist do Mac. CRM_SUPABASE_* não vai: só o aprendizado (outro launchd) usa.
+EnvironmentFile=/etc/nexyo-wa/agentes.env
+Environment=HOME=/var/lib/nexyo-agentes
+# Sem isto o log iria para ~/Library/Logs (caminho do Mac).
+Environment=HUB_AGENTES_LOG=/var/lib/nexyo-agentes/nexyo-agentes.log
+# Escudo N5: HUB_PROVAS é CAMINHO; o do Mac não serve. O arquivo de cases vem junto, sem segredo.
+Environment=HUB_PROVAS=/var/lib/nexyo-agentes/provas.json
+Environment=HUB_CLAUDE_BIN=/var/lib/nexyo-agentes/.local/bin/claude
+Environment=PATH=/var/lib/nexyo-agentes/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecCondition=/opt/nexyo-wa/portao.sh agentes
+RuntimeDirectory=nexyo-wa-agentes
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/flock -n -E 75 /run/nexyo-wa-agentes/agentes.lock /usr/bin/node /opt/nexyo-agentes/app/agentes/daemon.mjs
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=60
+OOMPolicy=continue
+OOMScoreAdjust=400
+MemoryHigh=1024M
+MemoryMax=1536M
+MemorySwapMax=0
+CPUQuota=150%
+CPUWeight=30
+TasksMax=512
+# Escudo N8: nenhum IP local. O MCP do Hub é stdio e o Playwright usa pipe; NÃO PROVADO que o claude -p não precise de
+# loopback: se precisar, o corte G para (não liberar localhost sem nova revisão).
+IPAddressDeny=localhost link-local multicast
+IPAddressAllow=127.0.0.53
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectProc=invisible
+TemporaryFileSystem=/opt:ro /srv:ro
+BindReadOnlyPaths=/opt/nexyo-agentes /opt/nexyo-wa/portao.sh /opt/nexyo-wa/conferir-dono.mjs
+StateDirectory=nexyo-agentes
+StateDirectoryMode=0700
+ReadWritePaths=/var/lib/nexyo-agentes
+InaccessiblePaths=/etc/caddy /var/lib/caddy /etc/reluz-midia.env /etc/reluz-worker.env -/etc/nexyo-wa/ponte.env -/etc/nexyo-wa/agendar.env -/var/lib/nexyo-wa -/etc/ssh -/var/log -/root -/srv/orca
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

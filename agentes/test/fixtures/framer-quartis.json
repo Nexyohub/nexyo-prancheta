@@ -1,0 +1,58 @@
+{
+ "id": "8996",
+ "resolved": true,
+ "title": "Quartis",
+ "introduction": "Quartis law firm showcase website: team, areas of expertise, philosophy, etc.",
+ "slug": "quartis",
+ "media": [
+  {
+   "type": "image",
+   "url": "https://y4pdgnepgswqffpt.public.blob.vercel-storage.com/sites/8996/thumbnail-nD2lRTtGWbZ8yjiPizvViLB80uIi9V.jpg",
+   "metadata": {
+    "tint": {
+     "h": 214,
+     "s": 88,
+     "l": 13
+    },
+    "width": 1600,
+    "height": 1200
+   }
+  }
+ ],
+ "createdAt": "2025-10-17T06:37:40.454Z",
+ "updatedAt": "2025-10-17T06:37:40.454Z",
+ "publishedAt": "2025-10-17T06:37:40.455Z",
+ "featuredAt": null,
+ "reported": false,
+ "approvedAt": null,
+ "type": "site",
+ "attributes": {
+  "collaborators": [],
+  "url": "https://quartis.fr/",
+  "categories": [
+   {
+    "id": "ddd39099-5b17-42e0-b333-7b7c480a114f",
+    "name": "Business",
+    "slug": "business"
+   }
+  ],
+  "mainCategory": {
+   "id": "4430cca5-bb21-4b39-9d24-eb442f2b20cd",
+   "name": "Legal",
+   "slug": "legal"
+  },
+  "styles": [
+   {
+    "id": "1f4297a0-720d-4b0b-b2b5-1a1779623219",
+    "name": "Elegant",
+    "slug": "elegant"
+   }
+  ],
+  "tags": [
+   {
+    "slug": "business",
+    "name": "Business"
+   }
+  ]
+ }
+}

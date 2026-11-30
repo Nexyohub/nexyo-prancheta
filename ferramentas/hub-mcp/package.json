@@ -1,0 +1,13 @@
+{
+  "name": "nexyo-hub-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor MCP (stdio) das ferramentas do Hub para os agentes do Claude. Nenhuma ferramenta envia: só rascunha.",
+  "scripts": { "start": "node src/index.mjs", "test": "node --test test/*.test.mjs" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "zod": "^4.6.5"
+  }
+}

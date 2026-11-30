@@ -1,0 +1,36 @@
+[
+  {
+    "id": "10bccfe4-2184-494d-9b75-75d30dd1242f",
+    "name": "Prancheta",
+    "hostId": "local",
+    "folder": "prancheta",
+    "folderWorkspaceId": "c12da8a7-9da8-4d84-909f-8a7fd4ab12e2",
+    "agent": "claude",
+    "avatar": "upload:ef638b5d4a4770d5",
+    "avatarRevision": 1,
+    "paused": false,
+    "notifications": {
+      "needsPermission": true,
+      "taskComplete": true,
+      "couldNotFinish": true
+    },
+    "members": [],
+    "slack": null,
+    "linear": null,
+    "github": null,
+    "sidebarOrder": 7,
+    "chatSessionId": "91b2570f-b483-4106-8f90-96e06d37fd88",
+    "itemsSeen": 5479,
+    "createdAt": 1795727456975,
+    "updatedAt": 1796047895680,
+    "cancelledWaits": [
+      {
+        "automationId": "6e26d9d3-e66c-479b-8d07-49940c990bfd",
+        "at": 1795965568140
+      }
+    ],
+    "launch": {
+      "model": "claude-opus-5-5"
+    }
+  }
+]

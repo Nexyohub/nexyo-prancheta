@@ -1,0 +1,35 @@
+{
+  "servidor": "nexyo-hub",
+  "papeis": {
+    "prospector": {
+      "modelo": "sonnet",
+      "ferramentas": ["leads_buscar", "lead_ler", "lead_fatos", "lead_nota_adicionar", "lead_etapa_sugerir", "descoberta_pedir", "relatorio_ler", "fila_progresso", "fila_responder"]
+    },
+    "qualificador": {
+      "modelo": "sonnet",
+      "ferramentas": ["leads_buscar", "lead_ler", "lead_fatos", "lead_nota_adicionar", "lead_etapa_sugerir", "relatorio_ler", "fila_progresso", "fila_responder"]
+    },
+    "redator": {
+      "modelo": "opus",
+      "ferramentas": ["lead_ler", "lead_fatos", "lead_nota_adicionar", "proposta_rascunhar", "relatorio_ler", "fila_progresso", "fila_responder"]
+    },
+    "atendente": {
+      "modelo": "sonnet",
+      "ferramentas": ["lead_ler", "lead_fatos", "conversa_ler", "lead_nota_adicionar", "lead_etapa_sugerir", "whatsapp_rascunhar", "email_rascunhar", "fila_progresso", "fila_responder"]
+    },
+    "geral": {
+      "modelo": "sonnet",
+      "ferramentas": ["leads_buscar", "lead_ler", "lead_fatos", "conversa_ler", "relatorio_ler", "lead_nota_adicionar", "fila_progresso", "fila_responder"]
+    },
+    "aurora": {
+      "modelo": "sonnet",
+      "ferramentas": ["leads_buscar", "lead_ler", "lead_fatos", "conversa_ler", "relatorio_ler", "buscas_ler", "lead_mover_propor", "lead_editar_propor", "busca_propor", "tarefa_propor", "ajuste_hub_registrar", "piloto_ler", "conversas_recentes_ler", "campanhas_ler", "propostas_ler", "ponte_ler", "tarefas_ler", "notificacoes_ler", "metricas_ler", "lead_contato_ler", "piloto_pausar_propor", "piloto_retomar_propor", "contato_reagendar_propor", "lead_standby_propor", "fila_dono_decidir_propor", "lead_nota_adicionar", "fila_progresso", "fila_responder"]
+    },
+    "producao-sites": {
+      "modelo": "opus",
+      "maxTurnos": 12,
+      "ferramentas": ["lead_ler", "lead_fatos", "relatorio_ler", "lead_nota_adicionar", "site_pacote_salvar", "fila_progresso", "fila_responder"],
+      "anexos": ["designer.md", "producao-sites/conhecimento/00-README.md", "producao-sites/conhecimento/03-efeitos-visuais.md", "producao-sites/conhecimento/05-qualidade-e-verificacao.md", "producao-sites/conhecimento/06-metodo-de-reconstrucao.md", "producao-sites/conhecimento/08-okya.md", "producao-sites/conhecimento/09-galerias-referencia.md", "producao-sites/conhecimento/10-movimento-e-animacao.md", "producao-sites/conhecimento/11-conceitos-visuais.md"]
+    }
+  }
+}

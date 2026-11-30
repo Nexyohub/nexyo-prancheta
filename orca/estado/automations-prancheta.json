@@ -1,0 +1,38 @@
+[
+  {
+    "id": "2cfc7f2c-547b-44f9-b93f-d4702eeb1f54",
+    "name": "Coord Hub: Prancheta só para quem respondeu",
+    "prompt": "Retomar \"Prancheta só para lead que respondeu\" (sessão parada em 25/11 sem commit).\nÁrvore: /Volumes/PortableSSD/nexyo-empresa/.claude/worktrees/exciting-cray-a4b034 (branch claude/exciting-cray-a4b034, 54 commits atrás).\nRegra que estava sendo feita: lead sem resposta fica \"pronto\" só com o relatório; a Prancheta (site proposto e peças) só entra na fila quando o lead responde (mensagem ou mudança de etapa); quem já respondeu durante a geração segue o caminho antigo; os antigos saem da fila; o caminho sem site também.\nEstado: orquestrador.ts, refazer.ts, repositorio.ts, quadro.ts, PilotoAoVivo.tsx e testes modificados, sem commit.\nFaça: commit do que está; rebase na main; termine os testes novos listados acima; npx vitest run em lib/pacotes e components/crm/piloto.\n\nRegras desta tarefa (dono, 26/11): nada vai para lead (sem WhatsApp, e-mail ou DM), nada se apaga de vez, nada se compra (nem crédito pago de API, Scrape Creators ou Google), nada sobe em produção (sem deploy, sem migração no Supabase de produção). Trabalhe só na árvore indicada. Commit atômico em pt-BR, add seletivo. NÃO rode npm run integrar: integrar é com o dono. Se a main mexeu nos mesmos arquivos, fique com o que já está na main e preserve só o que é novo. Relato curto em pt-BR no fim: o que mudou, commit, testes rodados, o que falta.",
+    "precheck": null,
+    "agentId": "claude",
+    "runContext": null,
+    "sourceContext": null,
+    "bot": {
+      "botId": "06b5a16a-c817-4688-abea-9d220f10a32e",
+      "runsIn": "chat",
+      "chat": {
+        "sessionId": "bot-group-member-5892dda4-6cd7-4684-a72f-f795e24688f0",
+        "title": "Nexyo Hub · 4. Material e proposta"
+      },
+      "resultsTo": "chat"
+    },
+    "projectId": "",
+    "executionTargetType": "local",
+    "executionTargetId": "local",
+    "schedulerOwner": "local_host_service",
+    "workspaceMode": "existing",
+    "workspaceId": "folder:7867c9b5-bfd0-428a-8675-0fd84f16d3d3",
+    "baseBranch": null,
+    "reuseSession": false,
+    "timezone": "America/Sao_Paulo",
+    "rrule": "0 3 1 1 *",
+    "dtstart": 1795744853204,
+    "enabled": false,
+    "nextRunAt": 1798783200000,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720,
+    "createdAt": 1795744853212,
+    "updatedAt": 1795745099920,
+    "lastRunAt": 1795745099920
+  }
+]

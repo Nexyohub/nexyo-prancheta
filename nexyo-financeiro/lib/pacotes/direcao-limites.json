@@ -1,0 +1,94 @@
+{
+  "$doc": "Limites da direção por nicho da Prancheta. O gerador só aceita escolhas desta lista; fora dela, cai na régua do código. Lido por direcao.ts e por agentes/prancheta-direcao.mjs.",
+  "versao": 1,
+  "nichos": [
+    "advocacia",
+    "clinicas",
+    "construtoras",
+    "arquitetura",
+    "imoveis",
+    "creators",
+    "produtoras",
+    "servicos",
+    "comercio",
+    "alimentacao",
+    "industria",
+    "locais"
+  ],
+  "secoes": [
+    "servicos",
+    "sobre",
+    "depoimentos",
+    "cidade"
+  ],
+  "titulosDeServicos": [
+    "Serviços",
+    "Áreas de atuação",
+    "Especialidades",
+    "O que fazemos",
+    "O que oferecemos",
+    "Produtos",
+    "Cardápio"
+  ],
+  "titulosDoSobre": [
+    "Sobre",
+    "O escritório",
+    "A clínica",
+    "A empresa",
+    "A produtora",
+    "A loja",
+    "A casa"
+  ],
+  "tons": [
+    "petroleo",
+    "pinho",
+    "ametista",
+    "laranja"
+  ],
+  "modelosDePlataforma": [
+    "agendamento",
+    "checkout"
+  ],
+  "motivoMax": 200,
+  "estilo": {
+    "ritmo": [
+      "claro",
+      "alternado"
+    ],
+    "acento": [
+      "neutro",
+      "pinho",
+      "ametista",
+      "laranja"
+    ],
+    "heroi": [
+      "painel",
+      "dividido",
+      "tipografico"
+    ],
+    "densidade": [
+      "compacta",
+      "padrao",
+      "arejada"
+    ],
+    "entrada": [
+      "heroi",
+      "secoes"
+    ],
+    "prova": [
+      "lista",
+      "destaque",
+      "numeros",
+      "antes_depois"
+    ]
+  },
+  "estiloPadrao": {
+    "ritmo": "claro",
+    "acento": "neutro",
+    "heroi": "painel",
+    "densidade": "padrao",
+    "entrada": "heroi",
+    "prova": "lista"
+  },
+  "$docEstilo": "estilo = o visual da peça, sempre dentro do DS (tokens). acento: 'neutro' ou a mesma família do tom; com tom 'petroleo' (neutro) o acento é livre. Uma cor de acento por peça. prova: 'numeros' e 'antes_depois' só aparecem com fato observado do lead; sem ele, a peça cai em 'lista'."
+}

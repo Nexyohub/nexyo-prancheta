@@ -1,0 +1,20 @@
+{
+ "id": "cad88d81-f325-45df-99ee-5a01089e1a67",
+ "title": "Basement",
+ "url": "https://basement.studio/",
+ "slug": "basement-1786786858853",
+ "description": "basement.studio is a digital studio crafting brands, websites, 3D experiences, and products. We design and engineer cool shit that actually performs.",
+ "screenshot_url": "https://sidhvpjhuucqcehkevrl.supabase.co/storage/v1/object/public/screenshots/auto-1786786805983.webp",
+ "category_id": "abfdb651-4567-4373-b59c-b86a0ee090d4",
+ "is_affiliated": false,
+ "status": "published",
+ "submitted_by": null,
+ "created_at": "2026-08-15T09:40:59.953658+00:00",
+ "click_count": 2591,
+ "categories": {
+  "id": "abfdb651-4567-4373-b59c-b86a0ee090d4",
+  "name": "Agency",
+  "slug": "agency",
+  "created_at": "2026-03-07T18:28:31.489706+00:00"
+ }
+}
